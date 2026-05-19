@@ -1,49 +1,3614 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 * {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
-a {
-  color: inherit;
+body {
+  background: #f5f5f5;
+}
+
+/* ======= NAVBAR ======= */
+
+.navbar {
+  width: 100%;
+  height: 82px;
+  background: rgba(255, 255, 255, 0.96);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 55px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  z-index: 1000;
+
+  backdrop-filter: blur(8px);
+
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-img{
+  width: 42px;
+  height: 42px;
+  
+
+  object-fit: contain;
+}
+.logo-text{
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text h1{
+  font-size: 22px;
+
+  font-weight: 700;
+
+  color: #102a63;
+
+  line-height: 1;
+}
+
+.logo-text p{
+  font-size: 11px;
+
+  color: #6b7280;
+
+  margin-top: 3px;
+}
+
+.navbar-icon {
+  color: #2563eb;
+  font-size: 24px;
+}
+
+.navbar-title {
+  font-size: 33px;
+  font-weight: 800;
+  color: #102a56;
+  letter-spacing: -1px;
+}
+
+.navbar-sub {
+  font-size: 11px;
+  color: #666;
+}
+
+.navbar-links{
+  display: flex;
+
+  align-items: center;
+
+  gap: 35px;
+}
+.navbar-links a {
+  text-decoration: none;
+
+  color: #1f2937;
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  border: none;
+
+  background: transparent;
+
+  padding: 0;
+
+  transition: 0.3s;
+
+  position: relative;
+}
+
+
+.navbar-links a::after{
+  content: "";
+
+  width: 0;
+  height: 2px;
+
+  background: #2563eb;
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  transition: 0.3s;
+}
+
+.navbar-links a:hover::after{
+  width: 100%;
+}
+
+.navbar-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-login {
+  padding: 10px 18px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: white;
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.navbar-links button{
+  background: transparent;
+
+  border: none;
+
+  outline: none;
+
+  cursor: pointer;
+
+  color: #374151;
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  position: relative;
+
+  padding-bottom: 8px;
+
+  transition: 0.3s;
+}
+
+.navbar-links button:hover{
+  color: #2563eb;
+}
+
+.navbar-links button::after{
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+
+  height: 2px;
+
+  border-radius: 10px;
+
+  background: #2563eb;
+
+  transition: 0.3s;
+}
+.btn-login:hover {
+  background: #2563eb;
+  color: white;
+}
+.navbar-links button.active{
+  color: #2563eb;
+}
+.navbar-links button.active::after{
+  width: 100%;
+}
+.navbar-links button:hover::after{
+  width: 100%;
+}
+.btn-register {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-register:hover {
+  background: #1d4ed8;
+}
+
+/* ======= HERO ======= */
+.hero {
+  width: 100%;
+  height: 370px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+
+  margin-top: 80px;
+}
+
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-content {
+  width: 100%;
+  color: white;
+
+  padding-right: 90px;
+
+  text-align: right;
+
+  position: relative;
+  top: -40px;
+}
+.hero-content h1 {
+  font-size: 34px;
+  line-height: 1.05;
+  margin-bottom: 18px;
+  font-weight: 800;
+
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content h1 span {
+  color: #3b82f6;
+}
+
+.hero-content p {
+  font-size: 28px;
+  margin-bottom: 35px;
+  font-weight: 300;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ======= SEARCH BOX ======= */
+
+.search-box {
+  background: #0b2154;
+
+  padding: 18px 20px;
+
+  border-radius: 16px;
+
+  display: flex;
+  gap: 14px;
+
+  flex-wrap: nowrap;
+
+  justify-content: center;
+  align-items: flex-end;
+
+  position: absolute;
+
+  bottom: -205px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 92%;
+  max-width: 1180px;
+
+  z-index: 50;
+
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+}
+
+.search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  margin-bottom: 5px;
+}
+
+.search-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.search-box input,
+.search-box select {
+  padding: 0 12px 0 38px;
+
+  border: none;
+
+  border-radius: 9px;
+  height: 44px;
+
+  width: 180px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  background: rgba(255, 255, 255, 0.18);
+
+  color: white;
+   border: 1px solid rgba(255,255,255,0.15);
+
+  backdrop-filter: blur(6px);
+}
+.search-box input:focus,
+.search-box select:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+.search-btn {
+  padding: 14px 34px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  min-height: 12px;
+
+  font-size: 15px;
+
+  transition: 0.3s;
+   position: relative;
+  top: -6px;
+}
+.search-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ======= OFERTAS ======= */
+
+.offers {
+  padding: 100px 70px 80px;
+  background: #f5f7fb;
+}
+
+.offers h2 {
+  text-align: center;
+
+  font-size: 42px;
+
+  margin-bottom: 55px;
+
+  color: #111827;
+
+  font-weight: 800;
+}
+.offers h2 span {
+  color:  #2563eb;
+}
+.offers h2::after{
+  content: "";
+
+  width: 80px;
+  height: 4px;
+
+  background: #2563eb;
+
+  border-radius: 20px;
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 50px;
+
+  transform: translateX(-50%);
+}
+
+.offers-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.offer-card {
+  width: 270px;
+
+  background: white;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  transition: 0.35s;
+}
+
+.offer-card:hover {
+  transform: translateY(-10px);
+}
+
+.offer-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.offer-info {
+  padding: 16px;
+}
+
+.offer-info h3 {
+  margin-bottom: 10px;
+  color: #111827;
+  font-size: 18px;
+}
+
+.offer-info p {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.offer-info span {
+  color: #2563eb;
+  font-weight: bold;
+   font-size: 24px;
+}
+
+.offer-info button {
+  width: 100%;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+.offer-info button:hover {
+  background: #1d4ed8;
+}
+
+/* ======= FOOTER ======= */
+
+.footer{
+  background: #0d1b4c;
+
+  color: white;
+
+  padding: 18px 50px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+.footer p{
+  font-size: 15px;
+
+  color: rgba(255,255,255,0.8);
+}
+
+.footer-socials{
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  font-size: 25px;
+}
+.footer-socials svg{
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.footer-socials svg:hover{
+  color: #60a5fa;
+
+  transform: translateY(-2px);
+}
+/* ======= PÁGINAS INTERNAS ======= */
+
+.page-hero {
+  width: 100%;
+  height: 200px;
+  background-image: url("/Rectangle 3.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding-left: 60px;
+  margin-top: 80px;
+}
+
+.page-hero h1 {
+  color: white;
+  font-size: 36px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.page-content {
+  padding: 30px 60px;
+}
+.page-content h1 {
+  text-align: center;
+  width: 100%;
+}
+.breadcrumb {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* ======= BUSQUEDA ======= */
+
+.busqueda-card {
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.busqueda-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.busqueda-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.busqueda-group label {
+  font-weight: bold;
+  color: #111827;
+  font-size: 14px;
+}
+
+.busqueda-group input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.swap {
+  font-size: 22px;
+  color: #2563eb;
+  padding-bottom: 8px;
+}
+
+.busqueda-btn {
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  width: 200px;
+  margin: 0 auto;
+}
+
+.busqueda-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ======= VUELOS ======= */
+
+.vuelos-layout {
+  display: flex;
+  gap: 25px;
+}
+
+.vuelos-tabla {
+  flex: 1;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.vuelos-tabla thead {
+  background: #2563eb;
+  color: white;
+}
+
+.vuelos-tabla th,
+.vuelos-tabla td {
+  padding: 14px 18px;
+  text-align: left;
+}
+
+.vuelos-tabla tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.btn-reservar {
+  padding: 8px 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.vuelos-resumen {
+  width: 280px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vuelos-resumen p {
+  color: #111827;
+}
+.vuelos-resumen span {
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.btn-pagar {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* ======= DETALLE ======= */
+
+.detalle-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.detalle-tabla thead {
+  background: #2563eb;
+  color: white;
+}
+
+.detalle-tabla th,
+.detalle-tabla td {
+  padding: 18px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.btn-continuar {
+  padding: 14px 40px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-continuar:hover {
+  background: #1d4ed8;
+}
+
+/* ======= PASAJEROS ======= */
+
+.pasajeros-card {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #111827;
+}
+
+.form-group input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.pasajeros-btns,
+.asientos-btns,
+.reservas-btns {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn-volver {
+  padding: 12px 30px;
+  background: #0d1b4c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ======= ASIENTOS ======= */
+
+.asientos-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 80px;
+  margin-top: 30px;
+}
+
+.asientos-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 55px);
+  gap: 10px;
+}
+
+.asiento {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.asiento.disponible {
+  background: #2563eb;
+  color: white;
+}
+
+.asiento.ocupado {
+  background: #ef4444;
+  color: white;
+  cursor: not-allowed;
+}
+
+.asiento.seleccionado {
+  background: #22c55e;
+  color: white;
+}
+
+.asientos-leyenda {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.leyenda-color {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+}
+
+.leyenda-color.disponible {
+  background: #2563eb;
+}
+
+.leyenda-color.ocupado {
+  background: #ef4444;
+}
+
+.leyenda-color.seleccionado {
+  background: #22c55e;
+}
+
+/* ======= MIS RESERVAS ======= */
+
+.reservas-btns {
+  margin-top: 25px;
+  justify-content: center;
+}
+
+.btn-confirmado {
+  padding: 6px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn-cancelar {
+  padding: 12px 30px;
+  background: #0d1b4c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ======= ADMIN ======= */
+
+.admin-stats {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-stat {
+  background: #111827;
+  color: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 22px;
+}
+
+.btn-crear {
+  padding: 10px 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-activo {
+  padding: 6px 14px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn-cancelado {
+  padding: 6px 14px;
+  background: #111827;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn-editar {
+  padding: 6px 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ======= PASAJERO FIELDS ======= */
+
+.pasajero-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pasajero-field label {
+  font-weight: bold;
+  color: #111827;
+  font-size: 15px;
+}
+
+.pasajero-field input {
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #374151;
+}
+
+.pasajero-field input:focus {
+  border-color: #2563eb;
+}
+
+/* ======= PAGOS FIELDS ======= */
+
+.pagos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pagos-field label {
+  font-weight: bold;
+  color: #111827;
+  font-size: 14px;
+}
+
+.pagos-field input {
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.pagos-field input:focus {
+  border-color: #2563eb;
+}
+
+.input-con-icono {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.input-con-icono input {
+  flex: 1;
+  border: none;
+  padding: 13px;
+  outline: none;
+  font-size: 14px;
+}
+
+/* ICONO DEL CALENDARIO */
+
+.search-box input[type="date"]::-webkit-calendar-picker-indicator{
+  filter: brightness(0) invert(1);
+
+  cursor: pointer;
+
+  opacity: 0.9;
+}
+.icono-tarjeta {
+  height: 30px;
+  padding: 0 10px;
+}
+
+.btn-pagar-full {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.btn-pagar-full:hover {
+  background: #1d4ed8;
+}
+
+.link-metodo {
+  text-align: center;
+  color: #2563eb;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.link-metodo:hover {
+  text-decoration: underline;
+}
+
+/* ======= CONFIRMACION ======= */
+
+.confirmacion-card {
+  background: white;
+  padding: 50px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.confirmacion-icono {
+  font-size: 80px;
+  color: #22c55e;
+}
+
+.confirmacion-card h2 {
+  font-size: 28px;
+  color: #111827;
+}
+
+.confirmacion-card p {
+  color: #666;
+  font-size: 16px;
+}
+
+.confirmacion-detalle {
+  width: 100%;
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirmacion-row {
+  display: flex;
+  justify-content: space-between;
+  color: #374151;
+  font-size: 15px;
+}
+
+.confirmacion-btns {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+.swap-icon {
+  width: 40px;
+  height: 40px;
+
+  background: #163b86;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  font-size: 13px;
+
+  margin-bottom: 2px;
+}
+.input-icon{
+  position: relative;
+}
+
+.input-svg{
+  position: absolute;
+
+  left: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: rgba(255,255,255,0.8);
+
+  font-size: 14px;
+
+  z-index: 5;
+}
+.search-box input[type="date"]::-webkit-calendar-picker-indicator{
+  display: none;
+  -webkit-appearance: none;
+}
+.input-svg{
+  cursor: pointer;
+   font-size: 20px;
+}
+.search-box select option{
+  color: black;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+}
+
+/* ======= NAVBAR ======= */
+.navbar {
+  width: 100%;
+  height: 82px;
+  background: rgba(255, 255, 255, 0.96);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 55px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #102a63;
+  line-height: 1;
+}
+
+.logo-text p {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+.navbar-icon {
+  color: #2563eb;
+  font-size: 24px;
+}
+
+.navbar-title {
+  font-size: 33px;
+  font-weight: 800;
+  color: #102a56;
+  letter-spacing: -1px;
+}
+
+.navbar-sub {
+  font-size: 11px;
+  color: #666;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  padding: 0;
+  transition: 0.3s;
+  position: relative;
+}
+
+.navbar-links a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: #2563eb;
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  transition: 0.3s;
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+.navbar-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-login {
+  padding: 10px 18px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: white;
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.navbar-links button {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 8px;
+  transition: 0.3s;
+}
+
+.navbar-links button:hover {
+  color: #2563eb;
+}
+
+.navbar-links button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 10px;
+  background: #2563eb;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.navbar-links button.active {
+  color: #2563eb;
+}
+
+.navbar-links button.active::after {
+  width: 100%;
+}
+
+.navbar-links button:hover::after {
+  width: 100%;
+}
+
+.btn-register {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-register:hover {
+  background: #1d4ed8;
+}
+
+/* ======= HERO ======= */
+.hero {
+  width: 100%;
+  height: 370px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  margin-top: 80px;
+}
+
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-content {
+  width: 100%;
+  color: white;
+  padding-right: 90px;
+  text-align: right;
+  position: relative;
+  top: -40px;
+}
+
+.hero-content h1 {
+  font-size: 34px;
+  line-height: 1.05;
+  margin-bottom: 18px;
+  font-weight: 800;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content h1 span {
+  color: #3b82f6;
+}
+
+.hero-content p {
+  font-size: 28px;
+  margin-bottom: 35px;
+  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ======= SEARCH BOX ======= */
+.search-box {
+  background: #0b2154;
+  padding: 18px 20px;
+  border-radius: 16px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-end;
+  position: absolute;
+  bottom: -205px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 1180px;
+  z-index: 50;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+}
+
+.search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.search-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.search-box input,
+.search-box select {
+  padding: 0 12px 0 38px;
+  border: none;
+  border-radius: 9px;
+  height: 44px;
+  width: 180px;
+  outline: none;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+}
+
+.search-box input:focus,
+.search-box select:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+.search-btn {
+  padding: 14px 34px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  min-height: 12px;
+  font-size: 15px;
+  transition: 0.3s;
+  position: relative;
+  top: -6px;
+}
+
+.search-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ======= VISTAS INTERNAS / CONTENEDOR GENERAL ======= */
+.page-content {
+  padding: 40px 60px;
+  background: #f8fafc;
+  min-height: 100vh;
+  margin-top: 82px; /* Espacio para que el navbar no tape el contenido */
+}
+
+/* ======= BREADCRUMB COMPONENT EXACTO ======= */
+.breadcrumb-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #7d92a6; /* Gris azulado idéntico */
+  user-select: none;
+  margin-bottom: 20px;
+}
+
+.breadcrumb-item {
+  font-weight: 400;
+}
+
+.breadcrumb-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7d92a6;
+}
+
+.breadcrumb-separator svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.2;
+}
+
+/* ======= CABECERA Y DATOS DE VUELO ======= */
+.titulo-vuelos-principal {
+  font-size: 38px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 25px;
+  letter-spacing: -0.5px;
+  display: inline-block;
+}
+
+.info-viaje-bar {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #000000;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.info-item {
+  display: flex;
+  gap: 5px;
+}
+
+.info-label {
+  font-weight: 500;
+}
+
+.info-valor {
+  font-weight: 700;
+}
+
+.flecha-larga {
+  margin: 0 10px;
+  font-weight: 300;
+  letter-spacing: -2px;
+}
+
+.item-fecha {
+  margin-left: 20px;
+}
+
+/* ======= ESTRUCTURA DE TABLA Y RESUMEN ======= */
+.vuelos-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.vuelos-tabla {
+  flex: 1;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.vuelos-tabla thead {
+  background: #0b2154; /* Fondo azul oscuro exacto */
+  color: white;
+}
+
+.vuelos-tabla th {
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.vuelos-tabla td {
+  padding: 18px 20px;
+  font-size: 15px;
+  color: #1a202c;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.vuelos-tabla tbody tr {
+  background: white;
+}
+
+.vuelo-id {
+  font-weight: 600;
+}
+
+.hora {
+  font-weight: 600;
+}
+
+.precio-celda {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Botones Reservar */
+.btn-reservar {
+  padding: 10px 22px;
+  background: #0b2154;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn-reservar.activo {
+  background: #2563eb; /* Azul brillante cuando está seleccionado */
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-reservar:hover {
+  opacity: 0.9;
+}
+
+/* Panel Lateral Derecho de Resumen */
+.vuelos-resumen {
+  width: 340px;
+  background: #f7f9fa;
+  padding: 30px 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid #edf2f7;
+}
+
+.resumen-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b2154;
+}
+
+.total-monto {
+  font-size: 20px;
+}
+
+.separador-resumen {
+  border: 0;
+  border-top: 1px solid #cbd5e1;
+  margin: 4px 0;
+}
+
+.resumen-detalles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+  color: #1a202c;
+}
+
+.vuelo-codigo {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* Botón Pagar */
+.btn-pagar {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.btn-pagar:hover {
+  background: #1d4ed8;
+}
+/* ======= PÁGINA DETALLE DEL VUELO ======= */
+
+.titulo-seccion-detalle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 42px;
+  font-weight: 600; /* Semi-bold */
+  color: #000000;
+  text-align: center;
+  margin-top: 15px;
+  margin-bottom: 45px;
+  letter-spacing: -0.5px;
+}
+
+.contenedor-tabla-detalle {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 50px;
+}
+
+/* Rediseño completo de la tabla detalle */
+.detalle-tabla {
+  width: 100%;
+  border-collapse: collapse; /* Une las líneas de los bordes */
+  background-color: #ffffff;
+}
+
+/* Cabecera Azul Oscuro Marino */
+.detalle-tabla th {
+  background-color: #0b2154;
+  color: #ffffff;
+  padding: 20px 15px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  border: 2px solid #0b2154;
+}
+
+/* Celdas con cuadrícula negra e interna negrita */
+.detalle-tabla td {
+  padding: 30px 15px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600; /* Texto bien marcado igual al mockup */
+  color: #000000;
+  border: 2px solid #000000; /* Borde oscuro marcado estilo Grid */
+}
+
+/* Contenedor del Botón */
+.contenedor-boton-detalle {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+/* Botón Continuar Reserva Redondeado */
+.btn-continuar {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 14px 45px;
+  border-radius: 8px; /* Bordes redondeados exactos */
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-continuar:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-continuar:active {
+  transform: scale(0.98);
+}
+/* ======= LAYOUT ESTRUCTURAL (FLEXBOX) ======= */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #f8fafc;
+}
+
+/* El contenedor maestro de la app */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  /* Fuerza a ocupar todo el alto de la ventana */
+}
+
+/* El area dinamica central */
+.main-render {
+  flex: 1; /* Crece y empuja al footer hacia el fondo del todo */
+  display: flex;
+  flex-direction: column;
+  margin-top: 82px; /* Espacio para que el Navbar fijo no tape el contenido */
+  margin-top: 0px; 
+  padding-top: 0px;
+}
+
+/* Estilo general para los contenedores internos de tus vistas */
+.page-content {
+  padding: 40px 60px;
+  background-color: #f8fafc;
+  flex: 1;
+}
+
+/* ======= ESTILOS DEL FOOTER ======= */
+.sitio-footer {
+  width: 100%;
+  background-color: #0b2154; /* Azul oscuro oficial de tus mockups */
+  padding: 16px 55px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-contenido {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copyright {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.footer-redes {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-redes a {
+  color: #ffffff;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.footer-redes a:hover {
+  opacity: 1;
+}
+
+.footer-redes svg {
+  width: 18px;
+  height: 18px;
+}
+/* Contenedor que alinea los botones uno al lado del otro y los centra */
+.pasajeros-btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;         /* Espacio de separación entre ambos botones */
+  width: 100%;
+  margin-top: 30px;  /* Despegue sutil respecto a la tarjeta blanca */
+}
+
+/* Estilo unificado para los botones Volver y Continuar */
+.btn-volver, 
+.btn-continuar {
+  background-color: #2563eb; /* El azul brillante de tu interfaz */
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 0;
+  width: 160px;              /* Ancho idéntico para que se vean simétricos */
+  border-radius: 8px;        /* Bordes redondeados perfectos */
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Efecto visual al pasar el cursor */
+.btn-volver:hover, 
+.btn-continuar:hover {
+  background-color: #1d4ed8; /* Azul un toque más oscuro al hacer hover */
+}
+
+/* Efecto de pulsación */
+.btn-volver:active, 
+.btn-continuar:active {
+  transform: scale(0.98);
+}
+/* ======= CONTENEDOR SELECCIÓN DE ASIENTOS ======= */
+.asientos-layout-container {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  margin: 30px auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Columna Izquierda (Mapa del avión) */
+.avion-mapa-columna {
+  flex: 1.3;
+  padding: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+/* Rejilla de 6 columnas de asientos */
+.asientos-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 48px);
+  gap: 12px;
+  row-gap: 16px;
+}
+
+/* Efecto Pasillo de Avión: Separa la columna 3 de la 4 */
+.asientos-grid > :nth-child(6n+3) {
+  margin-right: 35px; 
+}
+
+/* Botón/Cuadrado individual de asiento */
+.asiento {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Paleta de Colores de los Asientos */
+.asiento.disponible {
+  background-color: #3b82f6; /* Azul */
+  color: #ffffff;
+}
+
+.asiento.ocupado {
+  background-color: #ef4444; /* Rojo */
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.asiento.seleccionado {
+  background-color: #10b981; /* Verde */
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Columna Derecha (Panel de Leyendas) */
+.panel-lateral-asientos {
+  flex: 0.7;
+  background-color: #f8fafc;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid #e2e8f0;
+}
+
+.asientos-leyenda {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.leyenda-color {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+.leyenda-color.disponible { background-color: #3b82f6; }
+.leyenda-color.ocupado { background-color: #ef4444; }
+.leyenda-color.seleccionado { background-color: #10b981; }
+
+/* Botones inferiores del panel lateral */
+.asientos-panel-btns {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.btn-asiento-volver {
+  background-color: #0f172a; /* Azul oscuro */
+  color: #ffffff;
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+}
+
+.btn-asiento-continuar {
+  background-color: #2563eb; /* Azul claro */
+  color: #ffffff;
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+}
+
+.btn-asiento-continuar:disabled {
+  background-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+.titulo-seccion-pasajeros {
+  text-align: center;      /* Esto centra el texto por completo */
+  width: 100%;             /* Asegura que ocupe todo el ancho disponible */
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  margin-top: 20px;        /* Espaciado superior */
+  margin-bottom: 20px;     /* Espaciado inferior */
+}
+/* Contenedor relativo para posicionar la imagen encima del input */
+.input-con-icono {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* El input blanco clásico */
+.input-con-icono input {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 16px;
+  padding-right: 95px; /* Espacio a la derecha para que el texto no pise la imagen */
+  font-size: 15px;
+  outline: none;
+}
+
+/* Tu imagencita de tarjetas alineada a la derecha */
+.icono-tarjeta {
+  position: absolute;
+  right: 12px;
+  height: 26px;        /* Altura proporcional para que no se deforme */
+  object-fit: contain;
+  pointer-events: none; /* Hace que puedas hacer clic al input a través de la imagen */
+}
+/* ======= PÁGINA DE INTERFAZ DE PAGOS ======= */
+
+.titulo-seccion-pagos {
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #000000;
+  
+  /* FUERZA EL ALINEADO A LA IZQUIERDA */
+  display: block !important;
+  text-align: left !important;
+  
+  /* Alineación con el resto del contenido */
+  width: 100%;
+  max-width: 1200px;
+  margin: 10px auto 25px 0; /* El 0 a la izquierda quita cualquier margen automático */
+  padding: 0;
+}
+/* Distribución Maestra en Rejilla de Dos Columnas */
+.pagos-layout-container {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 50px auto;
+  align-items: flex-start;
+}
+
+/* Columna de Formulario Izquierda (Fondo blanco sutil con sombra ligera) */
+.pagos-card-izquierda {
+  flex: 1.3;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 35px 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pagos-subtitulo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 5px;
+}
+
+/* Elementos de Input de Texto */
+.pagos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.pagos-field label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.pagos-field input {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 15px;
+  outline: none;
+  color: #334155;
+  transition: border-color 0.2s ease;
+}
+
+.pagos-field input:focus {
+  border-color: #2563eb;
+}
+
+/* Input especial con logos de tarjetas de crédito incorporados */
+.input-con-icono {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-con-icono input {
+  width: 100%;
+  padding-right: 90px; /* Margen para que el texto no se monte en los iconos */
+}
+
+.marcas-tarjeta-logos {
+  position: absolute;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.logo-visa {
+  font-family: 'sans-serif';
+  font-weight: bold;
+  font-style: italic;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.logo-mastercard {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #ff5f00 40%, transparent 45%),
+              radial-gradient(circle, #eb001b 50%, transparent 55%);
+  background-size: 14px 14px;
+  background-repeat: no-repeat;
+  background-position: left, right;
+}
+
+/* Control en Fila para Vencimiento y CVV */
+.pagos-row-datos {
+  display: flex;
+  gap: 25px;
+  width: 100%;
+}
+
+.field-vencimiento {
+  flex: 1.2;
+}
+
+.field-cvv {
+  flex: 1;
+  position: relative;
+}
+
+/* Inputs divididos de mes y año con la barra */
+.vencimiento-inputs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vencimiento-inputs-wrapper input {
+  width: 70px;
+  text-align: center;
+}
+
+.diagonal-separador {
+  font-size: 24px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.ayuda-cvv {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Botón de envío de Pago */
+.btn-pagar-ejecutar {
+  background-color: #2563eb; /* Azul corporativo brillante */
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 14px 0;
+  width: 100%;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  transition: background-color 0.2s ease;
+  margin-top: 10px;
+}
+
+.btn-pagar-ejecutar:hover {
+  background-color: #1d4ed8;
+}
+
+.link-cambiar-metodo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2563eb;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 5px;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.link-cambiar-metodo:hover {
+  text-decoration: underline;
+}
+
+/* COLUMNA DERECHA: Tarjeta del Resumen Financiero */
+.pagos-card-resumen {
+  flex: 0.7;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f1f5f9;
+}
+
+.resumen-titulo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 20px;
+}
+
+.resumen-fila-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 15px;
+}
+
+.resumen-monto {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.resumen-divisor {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin-bottom: 20px;
+}
+
+.resumen-detalles-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: #334155;
+}
+
+.resumen-ruta {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+}
+/* ======= PÁGINA MIS RESERVAS ======= */
+
+/* Título de la vista centrado por completo */
+.titulo-mis-reservas {
+  font-family: 'Poppins', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+  margin-top: 15px;
+  margin-bottom: 35px;
+}
+
+/* Envoltura para el espaciado de la tabla */
+.tabla-reservas-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 40px auto;
+  overflow-x: auto;
+}
+
+/* Estructura limpia de la tabla */
+.tabla-reservas {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 15px; /* Crea una separación sutil entre el header y el body */
+}
+
+/* Encabezado Azul Oscuro con bordes muy redondeados */
+.tabla-reservas thead tr {
+  background-color: #112a46; /* El azul oscuro profundo de tu mockup */
+}
+
+.tabla-reservas th {
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+/* Redondear las esquinas externas del header */
+.tabla-reservas th:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.tabla-reservas th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Celdas de contenido de datos */
+.tabla-reservas td {
+  padding: 15px 20px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Tipografía de los registros en negrita */
+.tabla-reservas td.txt-bold {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Mantiene el texto en minúsculas pero limpio */
+.text-lowercase-capitalize {
+  text-transform: lowercase;
+}
+
+/* Botón indicador de Estado: Confirmado (Color azul redondeado) */
+.badge-estado-confirmado {
+  display: inline-block;
+  background-color: #2563eb; /* Azul brillante */
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 10px 35px;
+  border-radius: 10px;
+  text-align: center;
+  text-transform: lowercase;
+  user-select: none;
+}
+
+/* Contenedor de Botones Inferiores alineados simétricamente */
+.reservas-panel-btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px; /* Separación amplia entre botones */
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Botón Ver detalles (Azul brillante) */
+.btn-reserva-detalles {
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 12px 0;
+  width: 200px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+  transition: background-color 0.2s ease;
+}
+
+.btn-reserva-detalles:hover {
+  background-color: #1d4ed8;
+}
+
+/* Botón Cancelar (Azul oscuro profundo) */
+.btn-reserva-cancelar {
+  background-color: #112a46;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 12px 0;
+  width: 200px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(17, 42, 70, 0.15);
+  transition: background-color 0.2s ease;
+}
+
+.btn-reserva-cancelar:hover {
+  background-color: #0b1c30;
+}
+/* ======= AJUSTES ELEGANTES PARA LA TABLA ======= */
+
+/* Encabezado Azul Oscuro */
+.tabla-reservas th {
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500; /* Peso medio, se ve limpio y no tosco */
+  padding: 14px 20px;
+  text-align: center;
+}
+
+/* Celdas de datos de la reserva */
+.tabla-reservas td.txt-bold {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600; /* Negrita elegante, no saturada */
+  color: #334155;    /* Un color carbón suave en lugar de negro sólido */
+}
+
+/* El botón del estado "confirmado" */
+.badge-estado-confirmado {
+  display: inline-block;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 30px;
+  border-radius: 8px;
+  text-align: center;
+  text-transform: lowercase;
+}
+/* ======= PÁGINA DETALLE COMPLETO (TABLAS) ======= */
+
+.tablas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.subtitulo-detalle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #112a46;
+  margin-bottom: 15px;
+  border-left: 5px solid #2563eb;
+  padding-left: 15px;
+}
+
+.tabla-detalle-completo {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.tabla-detalle-completo thead tr {
+  background-color: #112a46; /* Azul oscuro del header */
+}
+
+.tabla-detalle-completo th {
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 15px;
+  text-align: left;
+}
+
+.tabla-detalle-completo td {
+  padding: 20px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  font-family: 'Poppins', sans-serif;
+  color: #334155;
+  font-size: 15px;
+}
+
+/* Resaltar datos importantes sin que se vea tosco */
+.txt-destacado {
+  font-weight: 600;
+  color: #000000;
+  font-size: 17px;
+}
+
+.txt-hora {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.txt-total-tabla {
+  font-weight: 700;
+  color: #2563eb;
+  font-size: 20px;
+}
+
+/* Estilo para el logo de la aerolinea dentro de la tabla */
+.logo-texto-aerolinea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-logo {
+  height: 24px;
+  width: auto;
+}
+
+/* Pequeño recuadro para el asiento */
+.badge-asiento {
+  background-color: #f1f5f9;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #112a46;
+  border: 1px solid #cbd5e1;
+}
+
+/* Botones igual que los anteriores */
+.reservas-btns {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+/* ======= TEXTURAS FOTORREALISTAS DE FONDO ======= */
+.bg-airport-texture {
+  background-color: #f0f3f8;
+  background-image: 
+    url('https://www.transparenttextures.com/patterns/fine-grained.png'), /* Textura de papel fino */
+    radial-gradient(at 0% 0%, #ffffff 0px, transparent 50%),
+    radial-gradient(at 100% 0%, #edf2f7 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* ======= DISEÑO REALISTA DEL BOARDING PASS ======= */
+.boarding-pass-realistic {
+  display: flex;
+  width: 100%;
+  max-width: 850px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  margin: 0 auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  border: 1px solid #d1d9e0;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  user-select: none;
+}
+
+/* Efecto Microimpreso */
+.security-microprint {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  font-size: 6px;
+  color: #cdd4df;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+/* Secciones Principales */
+.pass-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Lado Izquierdo (Principal) */
+.pass-section.left-main {
+  flex: 1;
+  border-right: 1px solid #d1d9e0;
+  background-color: #ffffff;
+  padding: 25px;
+}
+
+.ticket-header-real {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.airline-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticket-logo-detailed {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.airline-brand h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #112a46;
+  margin: 0;
+}
+
+.boarding-badge {
+  background-color: #f1f5f9;
+  color: #112a46;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid #d1d9e0;
+}
+
+/* Cuerpo del Ticket (Ruta) */
+.pass-body-real {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.route-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.iata-block {
+  font-size: 46px;
+  font-weight: 800;
+  color: #112a46;
+  line-height: 1;
+}
+
+.city-real {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.route-visual-real {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.plane-icon-wrapper {
+  color: #2563eb;
+  font-size: 20px;
+  position: relative;
+  top: 10px;
+  background: white;
+  padding: 0 10px;
+}
+
+.flight-line-real {
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #d1d9e0, #d1d9e0 4px, transparent 4px, transparent 8px);
+}
+
+.flight-info-real {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.flight-info-real span {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+/* Grilla de Datos de Pasajero */
+.passenger-info-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px 30px;
+  padding: 15px;
+  background-color: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.info-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-cell label {
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.info-cell strong {
+  font-size: 15px;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+/* Franja Holográfica */
+.pass-security-foil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 10px;
+}
+
+.hologram-strip {
+  width: 100%;
+  max-width: 200px;
+  height: 6px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a7f3d0 10%, #d1fae5 30%, #a7f3d0 50%, #d1fae5 70%, #a7f3d0 90%);
+  opacity: 0.8;
+}
+
+.security-text {
+  font-size: 10px;
+  color: #cbd5e1;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Secciones del Cupón Derecho (Stub) */
+.pass-section.right-stub {
+  width: 240px;
+  background-color: #f8fafc;
+  padding: 25px;
+  position: relative;
+}
+
+.pass-section.right-stub::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, #d1d9e0, #d1d9e0 10px, white 10px, white 16px);
+}
+
+.stub-header {
+  font-size: 10px;
+  font-weight: 700;
+  color: #112a46;
+  text-align: center;
+  margin-bottom: 20px;
+  background-color: #f1f5f9;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #d1d9e0;
+}
+
+.stub-passenger-summary label, .stub-route-summary label {
+  font-size: 9px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.stub-passenger-summary strong, .stub-route-summary span {
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.stub-route-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+.stub-boarding-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.gate-seat-cell {
+  background-color: #ffffff;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d9e0;
+  text-align: center;
+}
+
+.gate-seat-cell label {
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.gate-number {
+  font-size: 24px;
+  color: #2563eb;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.seat-number-stub {
+  font-size: 24px;
+  color: #112a46;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Código de Barras Complejo Derecho */
+.complex-barcode-stub {
+  text-align: center;
+}
+
+.barcode-bars-detailed {
+  height: 50px;
+  width: 100%;
+  max-width: 180px;
+  margin: 0 auto;
+  background: repeating-linear-gradient(90deg, 
+    #1e293b 0px, #1e293b 2px,
+    transparent 2px, transparent 4px,
+    #1e293b 4px, #1e293b 6px,
+    transparent 6px, transparent 9px,
+    #1e293b 9px, #1e293b 11px,
+    transparent 11px, transparent 13px
+  );
+  opacity: 0.9;
+}
+
+.stub-serial {
+  font-size: 10px;
+  color: #64748b;
+  font-family: monospace;
+  margin-top: 4px;
+}
+
+/* Indicador de Seguridad RFID */
+.microchip-security {
+    font-size: 10px;
+    color: #cbd5e1;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+}
+/* ======= CONFIGURACIÓN DE IMPRESIÓN EXCLUSIVA (TOTALMENTE CORREGIDA) ======= */
+@media print {
+  /* 1. Escondemos la estructura completa de la página */
+  body {
+    visibility: hidden;
+    background-color: #ffffff !important;
   }
+
+  /* 2. Forzamos a que el boleto y TODO su contenido interno sea visible */
+  .boarding-pass-realistic,
+  .boarding-pass-realistic * {
+    visibility: visible !important;
+  }
+
+  /* 3. Posicionamos el boleto al inicio de la hoja de papel */
+  .boarding-pass-realistic {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 850px !important;
+    display: flex !important; /* Mantiene la división en 2 columnas al imprimir */
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background-color: #ffffff !important;
+  }
+
+  /* 4. Aseguramos que las dos secciones (Izquierda y Derecha) mantengan su diseño */
+  .pass-section.left-main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background-color: #ffffff !important;
+  }
+
+  .pass-section.right-stub {
+    width: 220px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    background-color: #f8fafc !important;
+    -webkit-print-color-adjust: exact; /* Fuerza el color gris claro del cupón */
+    print-color-adjust: exact;
+  }
+
+  /* 5. Aseguramos las filas internas del boleto */
+  .route-main, .ticket-header-real, .stub-route-summary {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .stub-boarding-details {
+    display: flex !important;
+    gap: 10px !important;
+  }
+
+  .gate-seat-cell {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Ocultar elementos de la interfaz web innecesarios */
+  .reservas-panel-btns, 
+  .pago-exitoso-alerta,
+  .navbar,
+  .footer {
+    display: none !important;
+  }
+
+  /* Ajustes de márgenes del papel */
+  @page {
+    size: landscape; /* Opcional: cambia a horizontal si prefieres que el pase abarque mejor la hoja */
+    margin: 15mm 10mm;
+  }
+}
+/* ======= CORRECCIÓN ESTILOS CUPÓN DERECHO (STUB) ======= */
+
+.pass-section.right-stub {
+  width: 220px;
+  background-color: #f8fafc;
+  padding: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Línea divisoria de precorte */
+.pass-section.right-stub::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, #cbd5e1, #cbd5e1 8px, transparent 8px, transparent 14px);
+}
+
+/* Encabezado del cupón */
+.stub-header {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+/* Bloques de texto informativos pequeños */
+.stub-passenger-summary, 
+.stub-route-summary {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.stub-passenger-summary label, 
+.stub-route-summary label {
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* El número de vuelo "N0632" arriba */
+.stub-fno {
+  font-size: 15px;
+  color: #112a46;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+/* Fila de la Ruta y Fecha (SAL - MEX y MAR 20) */
+.stub-route-summary {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.stub-route-summary label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.stub-route-summary span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Contenedor de las cajas GATE y SEAT */
+.stub-boarding-details {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+/* Cajas individuales reducidas y estilizadas */
+.gate-seat-cell {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gate-seat-cell label {
+  font-size: 8px;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Letras internas corregidas (B24 y A1, B2) */
+.gate-number {
+  font-size: 15px;
+  color: #2563eb; /* Tu azul acento */
+  font-weight: 700;
+}
+
+.seat-number-stub {
+  font-size: 13px; /* Más pequeño para que quepan múltiples asientos sin romperse */
+  color: #112a46;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Código de barras y pie */
+.complex-barcode-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.barcode-bars-detailed {
+  height: 35px; /* Altura reducida más elegante */
+  width: 100%;
+  max-width: 160px;
+  background: repeating-linear-gradient(90deg, 
+    #112a46 0px, #112a46 2px,
+    transparent 2px, transparent 4px,
+    #112a46 4px, #112a46 5px,
+    transparent 5px, transparent 8px
+  );
+  opacity: 0.8;
+}
+
+.stub-serial {
+  font-size: 9px;
+  color: #94a3b8;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.microchip-security {
+  font-family: 'Poppins', sans-serif;
+  font-size: 8px;
+  color: #cbd5e1;
+  text-align: center;
+  margin-top: 8px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+/* ======= PANEL ADMINISTRATIVO (ESTILOS MODERNOS) ======= */
+
+.bg-admin-dashboard {
+  background-color: #f8fafc;
+  padding-top: 20px;
+  padding-bottom: 60px;
+}
+
+/* Encabezado de control (Stats + Botón Crear) */
+.admin-control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-stats-grid {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+
+/* Tarjetas de Estadísticas */
+.admin-stat-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 220px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+.stat-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.stat-icon-box.blue-icon {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.stat-icon-box.green-icon {
+  background-color: #ecfdf5;
+  color: #10b981;
+}
+
+.stat-info-txt {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  color: #112a46;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Botón Crear Vuelo */
+.btn-crear-vuelo-main {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-crear-vuelo-main:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+/* Contenedor y Estilo de la Tabla */
+.tabla-admin-contenedor {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.detalle-tabla-admin {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.detalle-tabla-admin th {
+  background-color: #112a46;
+  color: #ffffff;
+  padding: 16px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.detalle-tabla-admin td {
+  padding: 16px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #334155;
+  vertical-align: middle;
+}
+
+/* Efecto Hover en las filas */
+.row-hover-effect:hover {
+  background-color: #f8fafc;
+}
+
+.flight-id-cell {
+  font-weight: 700;
+  color: #112a46 !important;
+}
+
+.flight-origin-cell {
+  font-weight: 500;
+}
+
+.flight-time-cell {
+  font-family: monospace !important;
+  font-size: 15px !important;
+  color: #475569;
+}
+
+/* Badges / Etiquetas de Estado */
+.badge-estado {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.badge-estado.status-activo {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge-estado.status-cancelado {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Botón Editar dentro de la tabla */
+.btn-editar-admin {
+  background-color: #ffffff;
+  color: #2563eb;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-editar-admin:hover {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+/* Alineaciones extra */
+.text-center {
+  text-align: center !important;
+}
+.form-container-full {
+  max-width: 750px;
+  margin: 30px auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 40px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.btn-regresar-admin {
+  background: transparent;
+  border: none;
+  color: #2563eb;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-row-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.form-clean-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-actions-page {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 24px;
+  margin-top: 16px;
+}
+/* ===================================================
+   ESTILOS PARA PANTALLAS COMPLETAS DE CREAR Y EDITAR
+   =================================================== */
+
+/* Contenedor principal que centra el formulario en la pantalla */
+.form-container-full {
+  max-width: 750px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 40px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  animation: slideUpPage 0.3s ease-out;
+}
+
+@keyframes slideUpPage {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botón superior para regresar al dashboard */
+.btn-regresar-admin {
+  background: transparent;
+  border: none;
+  color: #2563eb;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-regresar-admin:hover {
+  background-color: #f1f5f9;
+  color: #1d4ed8;
+}
+
+/* Títulos y textos de guía */
+.title-form-page {
+  font-family: 'Poppins', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #112a46;
+  margin: 0;
+}
+
+.subtitle-form-page {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 6px;
+  margin-bottom: 32px;
+}
+
+/* Estructura del formulario interno */
+.form-clean-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cuadrícula de dos columnas para los inputs */
+.form-row-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Grupos individuales de label + input/select */
+.form-group-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group-admin label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Inputs, Selects y campos de texto */
+.form-group-admin input,
+.form-group-admin select {
+  font-family: 'Poppins', sans-serif;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  color: #1e293b;
+  background-color: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+/* Efecto Focus al hacer clic en un input */
+.form-group-admin input:focus,
+.form-group-admin select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  background-color: #ffffff;
+}
+
+/* Estilo para el input deshabilitado (Código de vuelo en modo edición) */
+.form-group-admin input:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+  font-weight: 500;
+}
+
+/* Contenedor inferior de acciones */
+.form-actions-page {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 24px;
+  margin-top: 8px;
+}
+
+/* Adaptación responsiva por si se visualiza en pantallas pequeñas */
+@media (max-width: 640px) {
+  .form-row-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .form-container-full {
+    padding: 24px;
+    margin: 15px;
+  }
+}
+/* ===================================================
+   CABECERA DEL PANEL AJUSTADA (MÁS BAJA)
+   =================================================== */
+
+.page-hero-admin {
+  width: 100%;
+  height: 250px; /* 1. Aumentamos la altura del banner para dar más margen */
+  display: flex;
+  align-items: flex-end; /* 2. Cambiamos de 'center' a 'flex-end' para empujar el texto hacia abajo */
+  padding-left: 60px;
+  padding-bottom: 30px; /* 3. Separación del texto con respecto al borde inferior del banner */
+  position: relative;
+  overflow: hidden;
+  
+  /* 4. Con 'center 60%' movemos el enfoque de la imagen de fondo hacia abajo (el avión bajará) */
+  background-image: linear-gradient(rgba(17, 42, 70, 0.45), rgba(17, 42, 70, 0.55)), url('/Rectangle 3.png');
+  background-size: cover;
+  background-position: center 60%; 
+  transition: all 0.3s ease;
+}
+
+.hero-admin-content h1 {
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Sombra un poco más marcada por si el fondo es claro */
+}
+
+/* Ruta de navegación (Breadcrumb) justo debajo del banner */
+.breadcrumb-admin {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #708090; /* Gris azulado suave */
+  margin-top: -60px;
+  margin-bottom: 25px;
+  padding-left: 4px;
+}
+
+/* Ajuste responsivo para pantallas pequeñas */
+@media (max-width: 768px) {
+  .page-hero-admin {
+    height: 250px;
+    padding-left: 24px;
+  }
+  .hero-admin-content h1 {
+    font-size: 26px;
+  }
+}
+/* Botón Eliminar dentro de la tabla */
+.btn-eliminar-admin {
+  background-color: #ef4444; /* Rojo vibrante */
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-eliminar-admin:hover {
+  background-color: #dc2626; /* Rojo más oscuro al pasar el mouse */
+}
+
+.btn-eliminar-admin:active {
+  transform: scale(0.95);
 }
