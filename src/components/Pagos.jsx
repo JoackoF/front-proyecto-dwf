@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useBooking } from "@/context/BookingContext";
 import { ApiClientError } from "@/lib/apiClient";
-import { createPassenger } from "@/services/passengerService";
-import { createReservation } from "@/services/reservationService";
+import { bookFlight } from "@/services/bookingService";
 import { backendSeatToDisplay } from "@/lib/seatFormat";
 import {
   flightCode,
@@ -26,11 +25,11 @@ export default function Pagos() {
     aa: "",
     cvv: "",
   });
+  const [paymentType, setPaymentType] = useState("CARD");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [stepMessage, setStepMessage] = useState(null);
 
-  // Si entraron sin vuelo, pasajero o asientos, devolvemos al paso correcto.
   useEffect(() => {
     if (!selectedFlight) router.replace("/vuelos");
     else if (!passenger) router.replace("/reserva/pasajeros");
@@ -52,20 +51,25 @@ export default function Pagos() {
     setSubmitting(true);
     setError(null);
 
-    try {
-      setStepMessage("Registrando pasajero...");
-      const passengerRes = await createPassenger({
-        fullName: passenger.fullName,
-        birthDate: passenger.birthDate,
-        passportNumber: passenger.passportNumber,
-      });
+    const passengerPayload = {
+      fullName: passenger.fullName,
+      birthDate: passenger.birthDate,
+      passportNumber: passenger.passportNumber,
+    };
 
-      setStepMessage("Creando reserva(s)...");
-      for (const seat of selectedSeats) {
-        await createReservation({
+    try {
+      // Una llamada atómica por asiento.
+      // El backend reutiliza el pasajero por passportNumber tras el primer POST.
+      for (let i = 0; i < selectedSeats.length; i++) {
+        const seat = selectedSeats[i];
+        setStepMessage(
+          `Reservando asiento ${backendSeatToDisplay(seat)} (${i + 1}/${selectedSeats.length})...`
+        );
+        await bookFlight({
           flightId: selectedFlight.id,
-          passengerId: passengerRes.id,
           seatNumber: seat,
+          paymentType,
+          passenger: passengerPayload,
         });
       }
 
@@ -73,9 +77,10 @@ export default function Pagos() {
       router.push("/reserva/ticket");
     } catch (e) {
       if (e instanceof ApiClientError) {
-        // Caso típico: pasaporte ya registrado (409) o asiento ocupado.
         const detail = e.fieldErrors
-          ? Object.values(e.fieldErrors).join(" ")
+          ? Object.entries(e.fieldErrors)
+              .map(([k, v]) => `${k}: ${v}`)
+              .join(" · ")
           : "";
         setError(detail ? `${e.message} — ${detail}` : e.message);
       } else {
@@ -105,74 +110,89 @@ export default function Pagos() {
 
       <form className="pagos-layout-container" onSubmit={onPagar}>
         <div className="pagos-card-izquierda">
-          <h2 className="pagos-subtitulo">Pagar con Tarjeta de Crédito/Débito</h2>
+          <h2 className="pagos-subtitulo">Método de pago</h2>
 
           <div className="pagos-field">
-            <label>Número de tarjeta</label>
-            <div className="input-con-icono">
-              <input
-                type="text"
-                name="number"
-                value={card.number}
-                onChange={onChange}
-                placeholder="1234 5678 9012 3456"
-                required
-              />
-              <img src="/iconosPagos.png" alt="tarjetas" className="icono-tarjeta" />
-            </div>
+            <label>Tipo</label>
+            <select
+              value={paymentType}
+              onChange={(e) => setPaymentType(e.target.value)}
+            >
+              <option value="CARD">Tarjeta de crédito/débito</option>
+              <option value="TRANSFER">Transferencia bancaria</option>
+              <option value="CASH">Efectivo (en mostrador)</option>
+            </select>
           </div>
 
-          <div className="pagos-field">
-            <label>Nombre en la Tarjeta</label>
-            <input
-              type="text"
-              name="name"
-              value={card.name}
-              onChange={onChange}
-              placeholder="Como aparece en la tarjeta"
-              required
-            />
-          </div>
+          {paymentType === "CARD" && (
+            <>
+              <div className="pagos-field">
+                <label>Número de tarjeta</label>
+                <div className="input-con-icono">
+                  <input
+                    type="text"
+                    name="number"
+                    value={card.number}
+                    onChange={onChange}
+                    placeholder="1234 5678 9012 3456"
+                    required
+                  />
+                  <img src="/iconosPagos.png" alt="tarjetas" className="icono-tarjeta" />
+                </div>
+              </div>
 
-          <div className="pagos-row-datos">
-            <div className="pagos-field field-vencimiento">
-              <label>Fecha de vencimiento (MM/AA)</label>
-              <div className="vencimiento-inputs-wrapper">
+              <div className="pagos-field">
+                <label>Nombre en la Tarjeta</label>
                 <input
                   type="text"
-                  name="mm"
-                  value={card.mm}
+                  name="name"
+                  value={card.name}
                   onChange={onChange}
-                  placeholder="MM"
-                  maxLength="2"
-                  required
-                />
-                <span className="diagonal-separador">/</span>
-                <input
-                  type="text"
-                  name="aa"
-                  value={card.aa}
-                  onChange={onChange}
-                  placeholder="AA"
-                  maxLength="2"
+                  placeholder="Como aparece en la tarjeta"
                   required
                 />
               </div>
-            </div>
 
-            <div className="pagos-field field-cvv">
-              <label>Código de seguridad (CVV)</label>
-              <input
-                type="text"
-                name="cvv"
-                value={card.cvv}
-                onChange={onChange}
-                placeholder="3 o 4 dígitos"
-                maxLength="4"
-                required
-              />
-            </div>
-          </div>
+              <div className="pagos-row-datos">
+                <div className="pagos-field field-vencimiento">
+                  <label>Vencimiento (MM/AA)</label>
+                  <div className="vencimiento-inputs-wrapper">
+                    <input
+                      type="text" name="mm" value={card.mm} onChange={onChange}
+                      placeholder="MM" maxLength="2" required
+                    />
+                    <span className="diagonal-separador">/</span>
+                    <input
+                      type="text" name="aa" value={card.aa} onChange={onChange}
+                      placeholder="AA" maxLength="2" required
+                    />
+                  </div>
+                </div>
+
+                <div className="pagos-field field-cvv">
+                  <label>CVV</label>
+                  <input
+                    type="text" name="cvv" value={card.cvv} onChange={onChange}
+                    placeholder="3 o 4 dígitos" maxLength="4" required
+                  />
+                </div>
+              </div>
+            </>
+          )}
+
+          {paymentType === "TRANSFER" && (
+            <p className="vuelos-info-state" style={{ padding: 12 }}>
+              Recibirás los datos de la cuenta para realizar la transferencia
+              después de confirmar.
+            </p>
+          )}
+
+          {paymentType === "CASH" && (
+            <p className="vuelos-info-state" style={{ padding: 12 }}>
+              Tu reserva quedará confirmada. Paga en mostrador antes del
+              vuelo presentando el código de reserva.
+            </p>
+          )}
 
           {error && <p className="form-error">{error}</p>}
           {stepMessage && (
@@ -182,7 +202,7 @@ export default function Pagos() {
           )}
 
           <button type="submit" className="btn-pagar-full" disabled={submitting}>
-            {submitting ? "Procesando..." : `Pagar ${formatPrice(total)}`}
+            {submitting ? "Procesando..." : `Confirmar reserva — ${formatPrice(total)}`}
           </button>
 
           <p
