@@ -14,7 +14,9 @@ const AUTH_LINKS = [
 ];
 
 const ADMIN_LINKS = [
-  { href: "/admin", label: "Administración" },
+  { href: "/admin", label: "Vuelos Admin" },
+  { href: "/admin/reclamos", label: "Reclamos" },
+  { href: "/admin/usuarios", label: "Usuarios" },
 ];
 
 export default function Navbar() {
@@ -35,8 +37,18 @@ export default function Navbar() {
     router.push("/");
   };
 
-  const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href) => {
+    if (href === "/") return pathname === "/";
+    if (!pathname.startsWith(href)) return false;
+    // Si otro link más específico también matchea, ese gana.
+    const moreSpecific = links.some(
+      (l) =>
+        l.href !== href &&
+        l.href.startsWith(href) &&
+        pathname.startsWith(l.href)
+    );
+    return !moreSpecific;
+  };
 
   return (
     <nav className="navbar">

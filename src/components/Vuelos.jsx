@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useBooking } from "@/context/BookingContext";
-import { listFlights } from "@/services/flightService";
+import { listFlights, searchFlights } from "@/services/flightService";
 import { ApiClientError } from "@/lib/apiClient";
 import {
   computeArrivalTime,
@@ -16,7 +16,12 @@ import {
 
 export default function Vuelos() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { setSelectedFlight } = useBooking();
+
+  const origin = searchParams.get("origin");
+  const destination = searchParams.get("destination");
+  const hasSearch = Boolean(origin && destination);
 
   const [flights, setFlights] = useState([]);
   const [seleccionado, setSeleccionado] = useState(null);
@@ -27,7 +32,13 @@ export default function Vuelos() {
     const ctrl = new AbortController();
     setLoading(true);
     setError(null);
-    listFlights(ctrl.signal)
+    setSeleccionado(null);
+
+    const fetcher = hasSearch
+      ? searchFlights(origin, destination, ctrl.signal)
+      : listFlights(ctrl.signal);
+
+    fetcher
       .then((data) => {
         const reservables = data.filter(
           (f) => f.status === "SCHEDULED" || f.status === "DELAYED"
@@ -36,12 +47,14 @@ export default function Vuelos() {
         if (reservables.length > 0) setSeleccionado(reservables[0]);
       })
       .catch((e) => {
-        if (e instanceof ApiClientError) setError(e.message);
-        else if (e?.name !== "AbortError") setError("Error al cargar vuelos");
+        if (e?.name === "AbortError") return;
+        setError(
+          e instanceof ApiClientError ? e.message : "Error al cargar vuelos"
+        );
       })
       .finally(() => setLoading(false));
     return () => ctrl.abort();
-  }, []);
+  }, [origin, destination, hasSearch]);
 
   const onReservar = (vuelo) => {
     setSeleccionado(vuelo);
@@ -66,11 +79,35 @@ export default function Vuelos() {
 
       <h1 className="titulo-vuelos-principal">Vuelos Disponibles</h1>
 
+      {hasSearch && (
+        <div className="info-viaje-bar">
+          <div className="info-item">
+            <span className="info-label">Origen:</span>
+            <span className="info-valor">{origin}</span>
+          </div>
+          <span className="flecha-larga">──→</span>
+          <div className="info-item">
+            <span className="info-valor">{destination}</span>
+          </div>
+          <button
+            className="btn-reservar"
+            onClick={() => router.push("/vuelos")}
+            style={{ marginLeft: "auto" }}
+          >
+            Limpiar filtro
+          </button>
+        </div>
+      )}
+
       {loading && <p className="vuelos-info-state">Cargando vuelos...</p>}
       {error && !loading && <p className="vuelos-error-state">{error}</p>}
 
       {!loading && !error && flights.length === 0 && (
-        <p className="vuelos-info-state">No hay vuelos disponibles en este momento.</p>
+        <p className="vuelos-info-state">
+          {hasSearch
+            ? `No hay vuelos disponibles entre ${origin} y ${destination}.`
+            : "No hay vuelos disponibles en este momento."}
+        </p>
       )}
 
       {!loading && !error && flights.length > 0 && (

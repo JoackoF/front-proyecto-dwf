@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   FaPlaneDeparture,
@@ -14,6 +14,19 @@ export default function Home() {
   const router = useRouter();
   const fechaIdaRef = useRef(null);
   const fechaVueltaRef = useRef(null);
+
+  const [origin, setOrigin] = useState("San Salvador");
+  const [destination, setDestination] = useState("Madrid");
+
+  const onBuscar = () => {
+    const q = new URLSearchParams({ origin, destination });
+    router.push(`/vuelos?${q.toString()}`);
+  };
+
+  const swapEndpoints = () => {
+    setOrigin(destination);
+    setDestination(origin);
+  };
 
   return (
     <>
@@ -36,15 +49,22 @@ export default function Home() {
                 <label>Origen</label>
                 <div className="input-icon">
                   <FaPlaneDeparture className="input-svg" />
-                  <select>
+                  <select
+                    value={origin}
+                    onChange={(e) => setOrigin(e.target.value)}
+                  >
                     <option>San Salvador</option>
-                    <option>Guatemala</option>
                     <option>Panamá</option>
                   </select>
                 </div>
               </div>
 
-              <div className="swap-icon">
+              <div
+                className="swap-icon"
+                onClick={swapEndpoints}
+                style={{ cursor: "pointer" }}
+                title="Intercambiar origen y destino"
+              >
                 <FaExchangeAlt />
               </div>
 
@@ -52,10 +72,14 @@ export default function Home() {
                 <label>Destino</label>
                 <div className="input-icon">
                   <FaPlaneArrival className="input-svg" />
-                  <select>
-                    <option>México</option>
-                    <option>España</option>
-                    <option>Colombia</option>
+                  <select
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                  >
+                    <option>Madrid</option>
+                    <option>Miami</option>
+                    <option>Panamá</option>
+                    <option>Bogotá</option>
                   </select>
                 </div>
               </div>
@@ -94,10 +118,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <button
-                className="search-btn"
-                onClick={() => router.push("/vuelos")}
-              >
+              <button className="search-btn" onClick={onBuscar}>
                 Buscar
               </button>
             </div>
@@ -119,7 +140,15 @@ export default function Home() {
                 <p>
                   Desde <span>{o.price} USD</span>
                 </p>
-                <button onClick={() => router.push("/vuelos")}>
+                <button
+                  onClick={() => {
+                    const q = new URLSearchParams({
+                      origin: "San Salvador",
+                      destination: o.dest,
+                    });
+                    router.push(`/vuelos?${q.toString()}`);
+                  }}
+                >
                   Ver Vuelo →
                 </button>
               </div>

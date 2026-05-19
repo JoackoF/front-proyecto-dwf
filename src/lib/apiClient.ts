@@ -49,6 +49,9 @@ export async function apiRequest<T>(
       signal,
     });
   } catch (e) {
+    // Aborts (StrictMode, navegación, unmount) deben propagarse intactos
+    // para que los consumidores con AbortController los puedan ignorar.
+    if (isAbortError(e) || signal?.aborted) throw e;
     throw new ApiClientError({
       status: 0,
       message: "No se pudo contactar al servidor. Verifica tu conexión.",
@@ -89,5 +92,13 @@ function isApiError(p: unknown): p is ApiError {
     p !== null &&
     typeof (p as ApiError).status === "number" &&
     typeof (p as ApiError).message === "string"
+  );
+}
+
+function isAbortError(e: unknown): boolean {
+  return (
+    typeof e === "object" &&
+    e !== null &&
+    (e as { name?: string }).name === "AbortError"
   );
 }

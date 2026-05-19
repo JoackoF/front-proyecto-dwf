@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ApiClientError } from "@/lib/apiClient";
 import { formatDate, formatPrice, formatTime } from "@/lib/flightFormat";
 import { getReservation } from "@/services/reservationService";
+import ClaimForm from "@/components/ClaimForm";
 
 /**
  * @param {{ reservaId: string }} props
@@ -134,6 +135,8 @@ export default function DetalleReserva({ reservaId }) {
               </tbody>
             </table>
           </div>
+
+          <ClaimForm reservationId={reserva.id} />
         </div>
       )}
 
