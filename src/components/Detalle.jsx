@@ -3,16 +3,24 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useBooking } from "@/context/BookingContext";
+import {
+  computeArrivalTime,
+  flightCode,
+  formatDate,
+  formatDurationMinutes,
+  formatPrice,
+  formatTime,
+} from "@/lib/flightFormat";
 
 export default function Detalle() {
   const router = useRouter();
   const { selectedFlight } = useBooking();
 
-  // Si entra directo a esta URL sin haber elegido vuelo, lo regresamos a la lista.
   useEffect(() => {
     if (!selectedFlight) router.replace("/vuelos");
   }, [selectedFlight, router]);
 
+  if (!selectedFlight) return null;
   const vuelo = selectedFlight;
 
   return (
@@ -37,6 +45,7 @@ export default function Detalle() {
               <th>Aerolínea</th>
               <th>Origen</th>
               <th>Destino</th>
+              <th>Fecha</th>
               <th>Salida</th>
               <th>Llegada</th>
               <th>Duración</th>
@@ -45,14 +54,15 @@ export default function Detalle() {
           </thead>
           <tbody>
             <tr>
-              <td>{vuelo?.id}</td>
-              <td>{vuelo?.aerolinea}</td>
-              <td>San Salvador</td>
-              <td>México</td>
-              <td>{vuelo?.salida}</td>
-              <td>{vuelo?.llegada}</td>
-              <td>{vuelo?.duracion}</td>
-              <td>${vuelo?.precio}</td>
+              <td>{flightCode(vuelo)}</td>
+              <td>{vuelo.airlineName}</td>
+              <td>{vuelo.routeOrigin}</td>
+              <td>{vuelo.routeDestination}</td>
+              <td>{formatDate(vuelo.departureDate)}</td>
+              <td>{formatTime(vuelo.departureTime)}</td>
+              <td>{computeArrivalTime(vuelo)}</td>
+              <td>{formatDurationMinutes(vuelo.routeDurationMinutes)}</td>
+              <td>{formatPrice(vuelo.price)}</td>
             </tr>
           </tbody>
         </table>

@@ -9,29 +9,26 @@ import {
 } from "react";
 
 /**
- * @typedef {Object} SelectedFlight
- * @property {string} id
- * @property {string} [aerolinea]
- * @property {string} [salida]
- * @property {string} [llegada]
- * @property {string} [duracion]
- * @property {number} precio
+ * @typedef {import("@/types/flight").FlightResponse} FlightResponse
  *
  * @typedef {Object} PassengerData
- * @property {string} nombre
- * @property {string} correo
- * @property {string} pasaporte
- * @property {string} nacionalidad
+ * @property {string} fullName
+ * @property {string} email
+ * @property {string} passportNumber
+ * @property {string} birthDate    "YYYY-MM-DD"
+ * @property {string} nationality
+ *
+ * BookingState.selectedSeats almacena los asientos en formato del backend ("1A", "2C", ...).
  */
 
 const BookingContext = createContext(null);
 
 export function BookingProvider({ children }) {
-  /** @type {[SelectedFlight | null, Function]} */
+  /** @type {[FlightResponse | null, Function]} */
   const [selectedFlight, setSelectedFlight] = useState(null);
   /** @type {[PassengerData | null, Function]} */
   const [passenger, setPassenger] = useState(null);
-  /** @type {[number[], Function]} */
+  /** @type {[string[], Function]} */
   const [selectedSeats, setSelectedSeats] = useState([]);
 
   const reset = useCallback(() => {

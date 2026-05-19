@@ -4,35 +4,51 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FaSave, FaArrowLeft } from "react-icons/fa";
 import { useAdminFlights } from "@/context/AdminFlightsContext";
+import { ApiClientError } from "@/lib/apiClient";
+import { flightCode, formatDate, formatTime } from "@/lib/flightFormat";
 
 /**
  * @param {{ flightId: string }} props
  */
 export default function AdminEditar({ flightId }) {
   const router = useRouter();
-  const { findFlight, updateFlight } = useAdminFlights();
-  const vuelo = findFlight(flightId);
+  const { findFlight, updateStatus, loading } = useAdminFlights();
 
-  const [origen, setOrigen] = useState(vuelo?.origen ?? "San Salvador");
-  const [hora, setHora] = useState(vuelo?.hora ?? "");
-  const [estado, setEstado] = useState(vuelo?.estado ?? "Activo");
+  const numericId = Number(flightId);
+  const vuelo = Number.isFinite(numericId) ? findFlight(numericId) : undefined;
+
+  const [status, setStatus] = useState(vuelo?.status ?? "SCHEDULED");
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  // Si no existe el vuelo, volvemos al panel.
+  // Si el contexto ya cargó y no encontramos el vuelo, volvemos.
   useEffect(() => {
-    if (!vuelo) router.replace("/admin");
-  }, [vuelo, router]);
+    if (!loading && !vuelo) router.replace("/admin");
+  }, [loading, vuelo, router]);
 
+  useEffect(() => {
+    if (vuelo) setStatus(vuelo.status);
+  }, [vuelo]);
+
+  if (loading) {
+    return <p className="vuelos-info-state">Cargando vuelo...</p>;
+  }
   if (!vuelo) return null;
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    if (!hora) {
-      setError("La hora de salida es obligatoria.");
-      return;
+    setError(null);
+    setSubmitting(true);
+    try {
+      await updateStatus(vuelo.id, status);
+      router.push("/admin");
+    } catch (e) {
+      setError(
+        e instanceof ApiClientError ? e.message : "No se pudo actualizar el vuelo"
+      );
+    } finally {
+      setSubmitting(false);
     }
-    updateFlight(vuelo.id, { origen, hora, estado });
-    router.push("/admin");
   };
 
   return (
@@ -46,50 +62,56 @@ export default function AdminEditar({ flightId }) {
         </button>
 
         <h2 className="title-form-page">
-          Modificar Vuelo: <span style={{ color: "#2563eb" }}>{vuelo.id}</span>
+          Modificar Vuelo:{" "}
+          <span style={{ color: "#2563eb" }}>{flightCode(vuelo)}</span>
         </h2>
         <p className="subtitle-form-page">
-          Actualice el estado operacional o los horarios del itinerario.
+          Actualice el estado operacional del vuelo. Para cambios de fecha, ruta o
+          aerolínea es necesario crear un nuevo vuelo.
         </p>
 
         <form onSubmit={onSubmit} className="form-clean-admin">
           <div className="form-row-grid">
             <div className="form-group-admin">
-              <label>Código de Vuelo (No editable)</label>
-              <input
-                type="text"
-                value={vuelo.id}
-                disabled
-                style={{ backgroundColor: "#e2e8f0", color: "#64748b", cursor: "not-allowed" }}
-              />
+              <label>Aerolínea</label>
+              <input type="text" value={vuelo.airlineName} disabled />
             </div>
             <div className="form-group-admin">
-              <label>Hora de Salida *</label>
+              <label>Ruta</label>
               <input
-                type="time"
-                value={hora}
-                onChange={(e) => setHora(e.target.value)}
-                required
+                type="text"
+                value={`${vuelo.routeOrigin} → ${vuelo.routeDestination}`}
+                disabled
               />
             </div>
           </div>
 
           <div className="form-row-grid">
             <div className="form-group-admin">
-              <label>Ciudad de Origen</label>
-              <select value={origen} onChange={(e) => setOrigen(e.target.value)}>
-                <option value="San Salvador">San Salvador</option>
-                <option value="Vancouver">Vancouver</option>
-                <option value="Madrid">Madrid</option>
-                <option value="Miami">Miami</option>
+              <label>Fecha</label>
+              <input type="text" value={formatDate(vuelo.departureDate)} disabled />
+            </div>
+            <div className="form-group-admin">
+              <label>Hora</label>
+              <input type="text" value={formatTime(vuelo.departureTime)} disabled />
+            </div>
+          </div>
+
+          <div className="form-row-grid">
+            <div className="form-group-admin">
+              <label>Estado del Vuelo *</label>
+              <select value={status} onChange={(e) => setStatus(e.target.value)}>
+                <option value="SCHEDULED">SCHEDULED — Programado</option>
+                <option value="BOARDING">BOARDING — Abordando</option>
+                <option value="DEPARTED">DEPARTED — En vuelo</option>
+                <option value="ARRIVED">ARRIVED — Llegado</option>
+                <option value="DELAYED">DELAYED — Retrasado</option>
+                <option value="CANCELLED">CANCELLED — Cancelado</option>
               </select>
             </div>
             <div className="form-group-admin">
-              <label>Estado del Vuelo</label>
-              <select value={estado} onChange={(e) => setEstado(e.target.value)}>
-                <option value="Activo">Activo</option>
-                <option value="Cancelado">Cancelado</option>
-              </select>
+              <label>Asientos disponibles</label>
+              <input type="text" value={vuelo.availableSeats} disabled />
             </div>
           </div>
 
@@ -100,8 +122,10 @@ export default function AdminEditar({ flightId }) {
               type="submit"
               className="btn-crear-vuelo-main"
               style={{ backgroundColor: "#10b981" }}
+              disabled={submitting}
             >
-              <FaSave style={{ marginRight: "8px" }} /> Guardar Cambios
+              <FaSave style={{ marginRight: "8px" }} />
+              {submitting ? "Guardando..." : "Guardar Cambios"}
             </button>
           </div>
         </form>

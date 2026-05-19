@@ -3,24 +3,37 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { FaCheckCircle, FaPrint, FaHome, FaPlane, FaMicrochip } from "react-icons/fa";
+import { useAuth } from "@/context/AuthContext";
 import { useBooking } from "@/context/BookingContext";
+import {
+  flightCode,
+  formatDate,
+  formatTime,
+} from "@/lib/flightFormat";
+import { backendSeatToDisplay } from "@/lib/seatFormat";
 
 export default function TicketConfirmado() {
   const router = useRouter();
-  const { selectedFlight, selectedSeats, reset } = useBooking();
+  const { session } = useAuth();
+  const { selectedFlight, selectedSeats, passenger, reset } = useBooking();
 
-  // Limpiamos el flujo de reserva al desmontar (vuelta a Home).
   useEffect(() => () => reset(), [reset]);
 
+  const vuelo = selectedFlight;
   const listaAsientos =
-    selectedSeats.length > 0 ? selectedSeats.join(", ") : "A1, B2";
+    selectedSeats.length > 0
+      ? selectedSeats.map(backendSeatToDisplay).join(", ")
+      : "A1";
+  const pasajeroNombre = (passenger?.fullName ?? session?.fullName ?? "Pasajero").toUpperCase();
+  const origenCode = (vuelo?.routeOrigin ?? "SAL").slice(0, 3).toUpperCase();
+  const destinoCode = (vuelo?.routeDestination ?? "MEX").slice(0, 3).toUpperCase();
 
   return (
     <div className="page-content bg-airport-texture">
       <div className="pago-exitoso-alerta">
         <FaCheckCircle className="icono-check-pago" />
         <h2>¡Pago Realizado con Éxito!</h2>
-        <p>Tu boleto electrónico realista ha sido confirmado.</p>
+        <p>Tu boleto electrónico ha sido confirmado.</p>
       </div>
 
       <div className="boarding-pass-realistic">
@@ -30,29 +43,35 @@ export default function TicketConfirmado() {
           <div className="ticket-header-real">
             <div className="airline-brand">
               <img src="/logo-vuelo.png" alt="Airline Logo" className="ticket-logo-detailed" />
-              <h3>Airline Airways</h3>
+              <h3>{vuelo?.airlineName ?? "Airline Airways"}</h3>
             </div>
             <div className="boarding-badge">BOARDING PASS</div>
           </div>
 
           <div className="pass-body-real">
             <div className="route-main">
-              <div className="iata-block">SAL<span className="city-real">San Salvador</span></div>
+              <div className="iata-block">
+                {origenCode}
+                <span className="city-real">{vuelo?.routeOrigin ?? "San Salvador"}</span>
+              </div>
               <div className="route-visual-real">
                 <div className="plane-icon-wrapper"><FaPlane /></div>
                 <div className="flight-line-real"></div>
                 <div className="flight-info-real">
-                  <span className="vuelo-n">Nº {selectedFlight?.id ?? "N0632"}</span>
+                  <span className="vuelo-n">Nº {vuelo ? flightCode(vuelo) : "—"}</span>
                   <span className="direct-txt">Directo</span>
                 </div>
               </div>
-              <div className="iata-block text-right">MEX<span className="city-real">Ciudad de México</span></div>
+              <div className="iata-block text-right">
+                {destinoCode}
+                <span className="city-real">{vuelo?.routeDestination ?? "Ciudad de México"}</span>
+              </div>
             </div>
 
             <div className="passenger-info-grid">
               <div className="info-cell">
                 <label>PASAJERO / PASSENGER</label>
-                <strong>JUAN PEREZ</strong>
+                <strong>{pasajeroNombre}</strong>
               </div>
               <div className="info-cell text-right">
                 <label>CLASE / CLASS</label>
@@ -60,11 +79,11 @@ export default function TicketConfirmado() {
               </div>
               <div className="info-cell">
                 <label>FECHA / DATE</label>
-                <strong>20 MAR 2026</strong>
+                <strong>{formatDate(vuelo?.departureDate)}</strong>
               </div>
               <div className="info-cell text-right">
                 <label>HORA SALIDA / TIME</label>
-                <strong>08:00 AM</strong>
+                <strong>{formatTime(vuelo?.departureTime)}</strong>
               </div>
             </div>
           </div>
@@ -79,11 +98,11 @@ export default function TicketConfirmado() {
           <div className="stub-header">CUPÓN DE EMBARQUE / STUB</div>
           <div className="stub-passenger-summary">
             <label>VUELO/FLIGHT</label>
-            <strong className="stub-fno">{selectedFlight?.id ?? "N0632"}</strong>
+            <strong className="stub-fno">{vuelo ? flightCode(vuelo) : "—"}</strong>
           </div>
           <div className="stub-route-summary">
-            <label>SAL - MEX</label>
-            <span>MAR 20</span>
+            <label>{origenCode} - {destinoCode}</label>
+            <span>{formatDate(vuelo?.departureDate)}</span>
           </div>
           <div className="stub-boarding-details">
             <div className="gate-seat-cell">
@@ -97,7 +116,7 @@ export default function TicketConfirmado() {
           </div>
           <div className="complex-barcode-stub">
             <div className="barcode-bars-detailed"></div>
-            <div className="stub-serial">123-4567890</div>
+            <div className="stub-serial">{vuelo?.id ? `123-${vuelo.id}` : "123-4567890"}</div>
           </div>
           <div className="microchip-security"><FaMicrochip /> SECURE RFID</div>
         </div>

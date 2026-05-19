@@ -1,20 +1,47 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useBooking } from "@/context/BookingContext";
-
-// TODO: reemplazar por GET /api/flights cuando integremos el flujo.
-const VUELOS_MOCK = [
-  { id: "N0632", aerolinea: "Volaris", salida: "17:17", llegada: "20:33", duracion: "3h 16m", precio: 248 },
-  { id: "AV430", aerolinea: "Avianca", salida: "08:30", llegada: "11:45", duracion: "3h 15m", precio: 267 },
-  { id: "VB251", aerolinea: "Viva",    salida: "13:40", llegada: "16:55", duracion: "3h 15m", precio: 267 },
-];
+import { listFlights } from "@/services/flightService";
+import { ApiClientError } from "@/lib/apiClient";
+import {
+  computeArrivalTime,
+  flightCode,
+  formatDate,
+  formatDurationMinutes,
+  formatPrice,
+  formatTime,
+} from "@/lib/flightFormat";
 
 export default function Vuelos() {
   const router = useRouter();
   const { setSelectedFlight } = useBooking();
-  const [seleccionado, setSeleccionado] = useState(VUELOS_MOCK[0]);
+
+  const [flights, setFlights] = useState([]);
+  const [seleccionado, setSeleccionado] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    setLoading(true);
+    setError(null);
+    listFlights(ctrl.signal)
+      .then((data) => {
+        const reservables = data.filter(
+          (f) => f.status === "SCHEDULED" || f.status === "DELAYED"
+        );
+        setFlights(reservables);
+        if (reservables.length > 0) setSeleccionado(reservables[0]);
+      })
+      .catch((e) => {
+        if (e instanceof ApiClientError) setError(e.message);
+        else if (e?.name !== "AbortError") setError("Error al cargar vuelos");
+      })
+      .finally(() => setLoading(false));
+    return () => ctrl.abort();
+  }, []);
 
   const onReservar = (vuelo) => {
     setSeleccionado(vuelo);
@@ -31,109 +58,91 @@ export default function Vuelos() {
     <div className="page-content">
       <nav className="breadcrumb-container" aria-label="Breadcrumb">
         <span className="breadcrumb-item">Inicio</span>
-        <span className="breadcrumb-separator">
-          <ChevronIcon />
-        </span>
+        <span className="breadcrumb-separator"><ChevronIcon /></span>
         <span className="breadcrumb-item">Búsqueda</span>
-        <span className="breadcrumb-separator">
-          <ChevronIcon />
-        </span>
+        <span className="breadcrumb-separator"><ChevronIcon /></span>
         <span className="breadcrumb-item activo">Vuelos</span>
       </nav>
 
       <h1 className="titulo-vuelos-principal">Vuelos Disponibles</h1>
 
-      <div className="info-viaje-bar">
-        <div className="info-item">
-          <span className="info-label">Origen:</span>
-          <span className="info-valor">San Salvador</span>
-        </div>
-        <span className="flecha-larga">──→</span>
-        <div className="info-item">
-          <span className="info-valor">México</span>
-        </div>
-        <div className="info-item item-fecha">
-          <span className="info-label">Ida:</span>
-          <span className="info-valor">20/03/2026</span>
-        </div>
-        <div className="info-item item-fecha">
-          <span className="info-label">Vuelta:</span>
-          <span className="info-valor">25/04/2026</span>
-        </div>
-      </div>
+      {loading && <p className="vuelos-info-state">Cargando vuelos...</p>}
+      {error && !loading && <p className="vuelos-error-state">{error}</p>}
 
-      <div className="vuelos-layout">
-        <table className="vuelos-tabla">
-          <thead>
-            <tr>
-              <th>Vuelo</th>
-              <th>Aerolínea</th>
-              <th>Salida</th>
-              <th>Llegada</th>
-              <th>Duración</th>
-              <th>Precio</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody>
-            {VUELOS_MOCK.map((v) => (
-              <tr key={v.id}>
-                <td className="vuelo-id">{v.id}</td>
-                <td>{v.aerolinea}</td>
-                <td className="hora">{v.salida}</td>
-                <td className="hora">{v.llegada}</td>
-                <td>{v.duracion}</td>
-                <td className="precio-celda">${v.precio}</td>
-                <td>
-                  <button
-                    className={
-                      seleccionado?.id === v.id
-                        ? "btn-reservar activo"
-                        : "btn-reservar"
-                    }
-                    onClick={() => onReservar(v)}
-                  >
-                    Reservar
-                  </button>
-                </td>
+      {!loading && !error && flights.length === 0 && (
+        <p className="vuelos-info-state">No hay vuelos disponibles en este momento.</p>
+      )}
+
+      {!loading && !error && flights.length > 0 && (
+        <div className="vuelos-layout">
+          <table className="vuelos-tabla">
+            <thead>
+              <tr>
+                <th>Vuelo</th>
+                <th>Aerolínea</th>
+                <th>Ruta</th>
+                <th>Fecha</th>
+                <th>Salida</th>
+                <th>Llegada</th>
+                <th>Duración</th>
+                <th>Precio</th>
+                <th>Acción</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {flights.map((v) => (
+                <tr key={v.id}>
+                  <td className="vuelo-id">{flightCode(v)}</td>
+                  <td>{v.airlineName}</td>
+                  <td>{v.routeOrigin} → {v.routeDestination}</td>
+                  <td>{formatDate(v.departureDate)}</td>
+                  <td className="hora">{formatTime(v.departureTime)}</td>
+                  <td className="hora">{computeArrivalTime(v)}</td>
+                  <td>{formatDurationMinutes(v.routeDurationMinutes)}</td>
+                  <td className="precio-celda">{formatPrice(v.price)}</td>
+                  <td>
+                    <button
+                      className={
+                        seleccionado?.id === v.id ? "btn-reservar activo" : "btn-reservar"
+                      }
+                      onClick={() => onReservar(v)}
+                    >
+                      Reservar
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-        {seleccionado && (
-          <div className="vuelos-resumen">
-            <div className="resumen-total">
-              <span>Total:</span>
-              <span className="total-monto">${seleccionado.precio} USD</span>
+          {seleccionado && (
+            <div className="vuelos-resumen">
+              <div className="resumen-total">
+                <span>Total:</span>
+                <span className="total-monto">{formatPrice(seleccionado.price)} USD</span>
+              </div>
+              <hr className="separador-resumen" />
+              <div className="resumen-detalles">
+                <p><strong>Vuelo:</strong> <span className="vuelo-codigo">{flightCode(seleccionado)}</span></p>
+                <p><strong>Ruta:</strong> {seleccionado.routeOrigin} → {seleccionado.routeDestination}</p>
+                <p><strong>Aerolínea:</strong> {seleccionado.airlineName}</p>
+                <p><strong>Fecha:</strong> {formatDate(seleccionado.departureDate)}</p>
+                <p><strong>Asientos libres:</strong> {seleccionado.availableSeats}</p>
+              </div>
+              <button className="btn-pagar" onClick={onPagar}>
+                Continuar
+              </button>
             </div>
-            <hr className="separador-resumen" />
-            <div className="resumen-detalles">
-              <p><strong>Vuelo:</strong> <span className="vuelo-codigo">{seleccionado.id}</span></p>
-              <p><strong>Ruta:</strong> San Salvador → México</p>
-              <p><strong>Fecha:</strong> 20/03/2026 → 20/08/2026</p>
-              <p><strong>Pasajero:</strong> Juan Martínez</p>
-            </div>
-            <button className="btn-pagar" onClick={onPagar}>
-              Pagar
-            </button>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
 function ChevronIcon() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="9 18 15 12 9 6"></polyline>
     </svg>
   );

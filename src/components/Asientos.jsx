@@ -1,23 +1,63 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useBooking } from "@/context/BookingContext";
+import { getTakenSeats } from "@/services/flightService";
+import { ApiClientError } from "@/lib/apiClient";
+import {
+  backendSeatToDisplay,
+  gridIdToBackendSeat,
+  gridIdToDisplay,
+} from "@/lib/seatFormat";
 
-const OCUPADOS = [5, 6, 11, 12, 17, 18, 23, 24];
-const LETRAS = ["A", "B", "C", "D", "E", "F"];
+const TOTAL_SEATS = 36;
 
 export default function Asientos() {
   const router = useRouter();
-  const { selectedSeats, setSelectedSeats } = useBooking();
+  const { selectedFlight, selectedSeats, setSelectedSeats } = useBooking();
+
+  const [takenSeats, setTakenSeats] = useState([]);
+  const [loadingSeats, setLoadingSeats] = useState(true);
+  const [seatsError, setSeatsError] = useState(null);
+
+  // Si entraron directo sin vuelo, devolvemos al listado.
+  useEffect(() => {
+    if (!selectedFlight) router.replace("/vuelos");
+  }, [selectedFlight, router]);
+
+  // Pedimos los asientos ya reservados del backend.
+  useEffect(() => {
+    if (!selectedFlight) return;
+    const ctrl = new AbortController();
+    setLoadingSeats(true);
+    setSeatsError(null);
+    getTakenSeats(selectedFlight.id, ctrl.signal)
+      .then(setTakenSeats)
+      .catch((e) => {
+        if (e?.name === "AbortError") return;
+        setSeatsError(
+          e instanceof ApiClientError
+            ? e.message
+            : "No se pudieron cargar los asientos ocupados"
+        );
+      })
+      .finally(() => setLoadingSeats(false));
+    return () => ctrl.abort();
+  }, [selectedFlight]);
 
   const toggleAsiento = (num) => {
-    if (OCUPADOS.includes(num)) return;
+    const backendSeat = gridIdToBackendSeat(num);
+    if (takenSeats.includes(backendSeat)) return;
+
     setSelectedSeats(
-      selectedSeats.includes(num)
-        ? selectedSeats.filter((s) => s !== num)
-        : [...selectedSeats, num]
+      selectedSeats.includes(backendSeat)
+        ? selectedSeats.filter((s) => s !== backendSeat)
+        : [...selectedSeats, backendSeat]
     );
   };
+
+  if (!selectedFlight) return null;
 
   return (
     <div className="page-content">
@@ -31,16 +71,19 @@ export default function Asientos() {
         <span className="breadcrumb-item activo">Selección de Asiento</span>
       </nav>
 
+      {seatsError && <p className="vuelos-error-state">{seatsError}</p>}
+
       <div className="asientos-layout-container">
         <div className="avion-mapa-columna">
           <div className="asientos-grid">
-            {Array.from({ length: 36 }, (_, i) => i + 1).map((num, i) => {
-              let claseAsiento = "disponible";
-              if (OCUPADOS.includes(num)) claseAsiento = "ocupado";
-              else if (selectedSeats.includes(num)) claseAsiento = "seleccionado";
+            {Array.from({ length: TOTAL_SEATS }, (_, i) => i + 1).map((num) => {
+              const backendSeat = gridIdToBackendSeat(num);
+              const isTaken = takenSeats.includes(backendSeat);
+              const isSelected = selectedSeats.includes(backendSeat);
 
-              const letra = LETRAS[i % 6];
-              const fila = Math.ceil(num / 6);
+              let claseAsiento = "disponible";
+              if (isTaken) claseAsiento = "ocupado";
+              else if (isSelected) claseAsiento = "seleccionado";
 
               return (
                 <div
@@ -48,11 +91,16 @@ export default function Asientos() {
                   className={`asiento ${claseAsiento}`}
                   onClick={() => toggleAsiento(num)}
                 >
-                  {letra}{fila}
+                  {gridIdToDisplay(num)}
                 </div>
               );
             })}
           </div>
+          {loadingSeats && (
+            <p className="vuelos-info-state" style={{ padding: 12 }}>
+              Cargando asientos...
+            </p>
+          )}
         </div>
 
         <div className="panel-lateral-asientos">
@@ -72,9 +120,15 @@ export default function Asientos() {
             {selectedSeats.length > 0 && (
               <div
                 className="asientos-contador"
-                style={{ fontFamily: "Poppins", fontSize: "14px", marginTop: "15px", color: "#475569" }}
+                style={{
+                  fontFamily: "Poppins",
+                  fontSize: "14px",
+                  marginTop: "15px",
+                  color: "#475569",
+                }}
               >
-                Asientos seleccionados: <strong>{selectedSeats.length}</strong>
+                Seleccionados:{" "}
+                <strong>{selectedSeats.map(backendSeatToDisplay).join(", ")}</strong>
               </div>
             )}
           </div>
@@ -88,7 +142,7 @@ export default function Asientos() {
             </button>
             <button
               className="btn-asiento-continuar"
-              disabled={selectedSeats.length === 0}
+              disabled={selectedSeats.length === 0 || loadingSeats}
               onClick={() => router.push("/reserva/pagos")}
             >
               Continuar
