@@ -4,57 +4,89 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from "react";
+import {
+  changeFlightStatus,
+  deleteFlight,
+  listFlights,
+} from "@/services/flightService";
+import { ApiClientError } from "@/lib/apiClient";
 
 /**
- * @typedef {Object} AdminFlight
- * @property {string} id
- * @property {string} origen
- * @property {string} hora
- * @property {string} estado
+ * @typedef {import("@/types/flight").FlightResponse} FlightResponse
+ * @typedef {import("@/types/flight").FlightStatus} FlightStatus
  */
-
-const INITIAL_FLIGHTS = [
-  { id: "NG612", origen: "San Salvador", hora: "17:57", estado: "Activo" },
-  { id: "AV430", origen: "Vancouver", hora: "8:30", estado: "Activo" },
-  { id: "VO251", origen: "Madrid", hora: "14:40", estado: "Activo" },
-  { id: "VO251B", origen: "Miami", hora: "14:40", estado: "Cancelado" },
-];
 
 const AdminFlightsContext = createContext(null);
 
 export function AdminFlightsProvider({ children }) {
-  /** @type {[AdminFlight[], Function]} */
-  const [flights, setFlights] = useState(INITIAL_FLIGHTS);
+  /** @type {[FlightResponse[], Function]} */
+  const [flights, setFlights] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const addFlight = useCallback((flight) => {
-    setFlights((prev) => [flight, ...prev]);
+  const refetch = useCallback(async (signal) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await listFlights(signal);
+      setFlights(data);
+    } catch (e) {
+      if (e?.name === "AbortError") return;
+      setError(e instanceof ApiClientError ? e.message : "Error al cargar vuelos");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const updateFlight = useCallback((id, patch) => {
-    setFlights((prev) =>
-      prev.map((f) => (f.id === id ? { ...f, ...patch } : f))
-    );
-  }, []);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    refetch(ctrl.signal);
+    return () => ctrl.abort();
+  }, [refetch]);
 
-  const removeFlight = useCallback((id) => {
+  /** @param {number} id */
+  const removeFlight = useCallback(async (id) => {
+    const snapshot = flights;
     setFlights((prev) => prev.filter((f) => f.id !== id));
-  }, []);
+    try {
+      await deleteFlight(id);
+    } catch (e) {
+      setFlights(snapshot);
+      throw e;
+    }
+  }, [flights]);
 
   /**
-   * @param {string} id
-   * @returns {AdminFlight | undefined}
+   * @param {number} id
+   * @param {FlightStatus} status
    */
+  const updateStatus = useCallback(async (id, status) => {
+    const updated = await changeFlightStatus(id, status);
+    setFlights((prev) => prev.map((f) => (f.id === id ? updated : f)));
+    return updated;
+  }, []);
+
+  /** @param {number} id */
   const findFlight = useCallback(
     (id) => flights.find((f) => f.id === id),
     [flights]
   );
 
   const value = useMemo(
-    () => ({ flights, addFlight, updateFlight, removeFlight, findFlight }),
-    [flights, addFlight, updateFlight, removeFlight, findFlight]
+    () => ({
+      flights,
+      loading,
+      error,
+      refetch,
+      removeFlight,
+      updateStatus,
+      findFlight,
+    }),
+    [flights, loading, error, refetch, removeFlight, updateStatus, findFlight]
   );
 
   return (
