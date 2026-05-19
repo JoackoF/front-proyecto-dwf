@@ -83,3 +83,51 @@
   cursor: pointer;
   text-decoration: underline;
 }
+
+/* ======= ERRORES DE VALIDACIÓN ======= */
+
+.form-error {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.55);
+  border-left: 3px solid #ef4444;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.form-group .form-error {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.form-btn:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* ======= FALLBACK DE GUARDA DE RUTA ======= */
+
+.route-fallback {
+  width: 100%;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+}
+
+/* ======= NAVBAR: nombre del usuario autenticado ======= */
+
+.navbar-user {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 8px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

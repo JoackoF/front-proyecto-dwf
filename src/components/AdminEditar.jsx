@@ -1,63 +1,74 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { FaSave, FaArrowLeft } from "react-icons/fa";
+import { useAdminFlights } from "@/context/AdminFlightsContext";
 
-export default function AdminEditar({ setScreen, vuelo, vuelos, setVuelos }) {
-  // Inicializamos los estados con los datos del vuelo que seleccionaste
-  const [origen, setOrigen] = useState(vuelo?.origen || "San Salvador");
-  const [hora, setHora] = useState(vuelo?.hora || "");
-  const [estado, setEstado] = useState(vuelo?.estado || "Activo");
+/**
+ * @param {{ flightId: string }} props
+ */
+export default function AdminEditar({ flightId }) {
+  const router = useRouter();
+  const { findFlight, updateFlight } = useAdminFlights();
+  const vuelo = findFlight(flightId);
 
-  const handleUpdate = (e) => {
+  const [origen, setOrigen] = useState(vuelo?.origen ?? "San Salvador");
+  const [hora, setHora] = useState(vuelo?.hora ?? "");
+  const [estado, setEstado] = useState(vuelo?.estado ?? "Activo");
+  const [error, setError] = useState(null);
+
+  // Si no existe el vuelo, volvemos al panel.
+  useEffect(() => {
+    if (!vuelo) router.replace("/admin");
+  }, [vuelo, router]);
+
+  if (!vuelo) return null;
+
+  const onSubmit = (e) => {
     e.preventDefault();
     if (!hora) {
-      alert("La hora de salida es obligatoria.");
+      setError("La hora de salida es obligatoria.");
       return;
     }
-    
-    // Recorremos la lista y actualizamos solo el vuelo que coincide con el ID
-    const listaModificada = vuelos.map((item) => {
-      if (item.id === vuelo.id) {
-        return { ...item, origen, hora, estado };
-      }
-      return item;
-    });
-
-    setVuelos(listaModificada);
-    setScreen("admin"); // Regresa al panel principal con los datos cambiados
+    updateFlight(vuelo.id, { origen, hora, estado });
+    router.push("/admin");
   };
 
   return (
     <div className="page-content bg-admin-dashboard">
       <div className="form-container-full">
-        {/* Botón para cancelar y regresar */}
-        <button className="btn-regresar-admin" onClick={() => setScreen("admin")}>
+        <button
+          className="btn-regresar-admin"
+          onClick={() => router.push("/admin")}
+        >
           <FaArrowLeft /> Volver al Panel
         </button>
 
         <h2 className="title-form-page">
-          Modificar Vuelo: <span style={{ color: '#2563eb' }}>{vuelo?.id}</span>
+          Modificar Vuelo: <span style={{ color: "#2563eb" }}>{vuelo.id}</span>
         </h2>
-        <p className="subtitle-form-page">Actualice el estado operacional o los horarios del itinerario.</p>
+        <p className="subtitle-form-page">
+          Actualice el estado operacional o los horarios del itinerario.
+        </p>
 
-        <form onSubmit={handleUpdate} className="form-clean-admin">
+        <form onSubmit={onSubmit} className="form-clean-admin">
           <div className="form-row-grid">
             <div className="form-group-admin">
               <label>Código de Vuelo (No editable)</label>
-              <input 
-                type="text" 
-                value={vuelo?.id || ""} 
-                disabled={true} 
-                style={{ backgroundColor: '#e2e8f0', color: '#64748b', cursor: 'not-allowed' }}
+              <input
+                type="text"
+                value={vuelo.id}
+                disabled
+                style={{ backgroundColor: "#e2e8f0", color: "#64748b", cursor: "not-allowed" }}
               />
             </div>
             <div className="form-group-admin">
               <label>Hora de Salida *</label>
-              <input 
-                type="time" 
-                value={hora} 
-                onChange={(e) => setHora(e.target.value)} 
+              <input
+                type="time"
+                value={hora}
+                onChange={(e) => setHora(e.target.value)}
                 required
               />
             </div>
@@ -82,9 +93,15 @@ export default function AdminEditar({ setScreen, vuelo, vuelos, setVuelos }) {
             </div>
           </div>
 
+          {error && <p className="form-error">{error}</p>}
+
           <div className="form-actions-page">
-            <button type="submit" className="btn-crear-vuelo-main" style={{ backgroundColor: '#10b981' }}>
-              <FaSave style={{ marginRight: '8px' }} /> Guardar Cambios
+            <button
+              type="submit"
+              className="btn-crear-vuelo-main"
+              style={{ backgroundColor: "#10b981" }}
+            >
+              <FaSave style={{ marginRight: "8px" }} /> Guardar Cambios
             </button>
           </div>
         </form>

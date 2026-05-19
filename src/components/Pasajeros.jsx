@@ -1,44 +1,43 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useBooking } from "@/context/BookingContext";
 
-export default function Pasajeros({ setScreen }) {
-  // 1. Estado único para controlar todos los datos del formulario
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export default function Pasajeros() {
+  const router = useRouter();
+  const { passenger, setPassenger } = useBooking();
+
   const [formData, setFormData] = useState({
-    nombre: "",
-    correo: "",
-    pasaporte: "",
-    nacionalidad: "",
+    nombre: passenger?.nombre ?? "",
+    correo: passenger?.correo ?? "",
+    pasaporte: passenger?.pasaporte ?? "",
+    nacionalidad: passenger?.nacionalidad ?? "",
   });
+  const [errors, setErrors] = useState({});
 
-  // Función para capturar lo que el usuario escribe
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // 2. Función de validación al dar clic en Continuar
   const handleContinuar = () => {
-    const { nombre, correo, pasaporte, nacionalidad } = formData;
+    const next = {};
+    if (!formData.nombre.trim()) next.nombre = "El nombre es obligatorio";
+    if (!formData.correo.trim()) next.correo = "El correo es obligatorio";
+    else if (!EMAIL_REGEX.test(formData.correo))
+      next.correo = "Formato de correo inválido";
+    if (!formData.pasaporte.trim()) next.pasaporte = "El pasaporte es obligatorio";
+    if (!formData.nacionalidad.trim())
+      next.nacionalidad = "La nacionalidad es obligatoria";
 
-    // Validación: Que ningún campo esté vacío
-    if (!nombre.trim() || !correo.trim() || !pasaporte.trim() || !nacionalidad.trim()) {
-      alert("Por favor, completa todos los campos obligatorios.");
-      return;
-    }
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
 
-    // Validación: Formato de correo electrónico válido
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(correo)) {
-      alert("Por favor, introduce un correo electrónico válido.");
-      return;
-    }
-
-    // Si todo está correcto, avanza a la siguiente pantalla
-    setScreen("asientos");
+    setPassenger(formData);
+    router.push("/reserva/asientos");
   };
 
   return (
@@ -49,51 +48,53 @@ export default function Pasajeros({ setScreen }) {
       <div className="pasajeros-card">
         <div className="pasajero-field">
           <label>Nombre:</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             name="nombre"
             value={formData.nombre}
             onChange={handleChange}
-            placeholder="Nombre completo" 
+            placeholder="Nombre completo"
           />
+          {errors.nombre && <small className="form-error">{errors.nombre}</small>}
         </div>
         <div className="pasajero-field">
           <label>Correo:</label>
-          <input 
-            type="email" 
+          <input
+            type="email"
             name="correo"
             value={formData.correo}
             onChange={handleChange}
-            placeholder="Correo electrónico" 
+            placeholder="Correo electrónico"
           />
+          {errors.correo && <small className="form-error">{errors.correo}</small>}
         </div>
         <div className="pasajero-field">
           <label>Nº de Pasaporte:</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             name="pasaporte"
             value={formData.pasaporte}
             onChange={handleChange}
-            placeholder="Número de pasaporte" 
+            placeholder="Número de pasaporte"
           />
+          {errors.pasaporte && <small className="form-error">{errors.pasaporte}</small>}
         </div>
         <div className="pasajero-field">
           <label>Nacionalidad:</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             name="nacionalidad"
             value={formData.nacionalidad}
             onChange={handleChange}
-            placeholder="Nacionalidad" 
+            placeholder="Nacionalidad"
           />
+          {errors.nacionalidad && <small className="form-error">{errors.nacionalidad}</small>}
         </div>
 
-        {/* Botones */}
         <div className="pasajeros-btns">
-          <button className="btn-volver" onClick={() => setScreen("detalle")}>
+          <button className="btn-volver" onClick={() => router.push("/reserva/detalle")}>
             Volver
           </button>
-          {/* Cambiamos el onClick directo por nuestra función de validación */}
           <button className="btn-continuar" onClick={handleContinuar}>
             Continuar
           </button>

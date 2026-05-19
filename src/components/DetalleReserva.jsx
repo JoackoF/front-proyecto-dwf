@@ -1,13 +1,25 @@
 "use client";
 
-export default function DetalleReserva({ setScreen, vuelo, asientosSeleccionados }) {
+import { useRouter } from "next/navigation";
+import { useBooking } from "@/context/BookingContext";
+
+/**
+ * @param {{ reservaId: string }} props
+ */
+export default function DetalleReserva({ reservaId }) {
+  const router = useRouter();
+  const { selectedFlight, selectedSeats } = useBooking();
+
+  // Si todavía no hay datos en contexto, mostramos lo del id de la URL.
+  const vueloId = selectedFlight?.id ?? reservaId;
+  const precio = selectedFlight?.precio ?? 248;
+
   return (
     <div className="page-content">
-      {/* Breadcrumb */}
       <nav className="breadcrumb-container">
-        <span className="breadcrumb-item" onClick={() => setScreen("home")}>Inicio</span>
+        <span className="breadcrumb-item" onClick={() => router.push("/")}>Inicio</span>
         <span className="breadcrumb-separator">&gt;</span>
-        <span className="breadcrumb-item" onClick={() => setScreen("misreservas")}>Reservas</span>
+        <span className="breadcrumb-item" onClick={() => router.push("/mis-reservas")}>Reservas</span>
         <span className="breadcrumb-separator">&gt;</span>
         <span className="breadcrumb-item activo">Detalle Completo</span>
       </nav>
@@ -15,8 +27,6 @@ export default function DetalleReserva({ setScreen, vuelo, asientosSeleccionados
       <h1 className="titulo-seccion-pagos">Información Detallada de la Reserva</h1>
 
       <div className="tablas-container">
-        
-        {/* TABLA 1: DATOS DEL VUELO Y AEROLÍNEA */}
         <div className="seccion-detalle">
           <h2 className="subtitulo-detalle">Detalles del Itinerario</h2>
           <table className="tabla-detalle-completo">
@@ -37,7 +47,7 @@ export default function DetalleReserva({ setScreen, vuelo, asientosSeleccionados
                     <span>Airline Airways</span>
                   </div>
                 </td>
-                <td className="txt-destacado">{vuelo?.id || "N0632"}</td>
+                <td className="txt-destacado">{vueloId}</td>
                 <td>
                   <strong>San Salvador (SAL)</strong><br />
                   <span className="txt-hora">08:00 AM - 20/03/2026</span>
@@ -52,7 +62,6 @@ export default function DetalleReserva({ setScreen, vuelo, asientosSeleccionados
           </table>
         </div>
 
-        {/* TABLA 2: PASAJEROS Y ASIENTOS */}
         <div className="seccion-detalle">
           <h2 className="subtitulo-detalle">Información de Pasajeros</h2>
           <table className="tabla-detalle-completo">
@@ -70,7 +79,7 @@ export default function DetalleReserva({ setScreen, vuelo, asientosSeleccionados
                 <td>P-12345678</td>
                 <td>
                   <span className="badge-asiento">
-                    {asientosSeleccionados?.length > 0 ? asientosSeleccionados.join(", ") : "A1"}
+                    {selectedSeats.length > 0 ? selectedSeats.join(", ") : "A1"}
                   </span>
                 </td>
                 <td>Turista Premium</td>
@@ -79,7 +88,6 @@ export default function DetalleReserva({ setScreen, vuelo, asientosSeleccionados
           </table>
         </div>
 
-        {/* TABLA 3: RESUMEN DE PAGO */}
         <div className="seccion-detalle">
           <h2 className="subtitulo-detalle">Resumen de Transacción</h2>
           <table className="tabla-detalle-completo">
@@ -96,16 +104,18 @@ export default function DetalleReserva({ setScreen, vuelo, asientosSeleccionados
                 <td>Reserva de Vuelo Internacional</td>
                 <td>$210.00</td>
                 <td>$38.00</td>
-                <td className="txt-total-tabla">${vuelo?.precio || 248}.00</td>
+                <td className="txt-total-tabla">${precio}.00</td>
               </tr>
             </tbody>
           </table>
         </div>
-
       </div>
 
-      <div className="reservas-btns" style={{marginTop: '30px'}}>
-        <button className="btn-reserva-detalles" onClick={() => setScreen("misreservas")}>
+      <div className="reservas-btns" style={{ marginTop: "30px" }}>
+        <button
+          className="btn-reserva-detalles"
+          onClick={() => router.push("/mis-reservas")}
+        >
           Volver a Reservas
         </button>
         <button className="btn-reserva-cancelar" onClick={() => window.print()}>
